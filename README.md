@@ -12,7 +12,7 @@ Todo se ejecuta con dos scripts, `setup.sh` y `launch.sh`, sin tocar nada a mano
 ## Requisitos
 
 - Linux. Se ha probado en Ubuntu, y también funciona en Windows con WSL.
-- R 4.5 o posterior, con sus herramientas de compilación (en Ubuntu o Debian, `sudo apt install r-base r-base-dev`). Con versiones anteriores, los paquetes del ORA fallan.
+- - R 4.5 o posterior, con sus herramientas de compilación (`r-base` y `r-base-dev`). Con versiones anteriores, los paquetes del ORA fallan. En Ubuntu, `sudo apt install r-base` instala por defecto una versión anterior (en Ubuntu 24.04, la 4.3.3), así que antes hay que añadir el repositorio de CRAN siguiendo las instrucciones de https://cran.r-project.org/bin/linux/ubuntu/.
 - Conexión a internet, porque los paquetes y los datos se descargan durante la instalación y la ejecución.
 
 Con R instalado no hace falta nada más ni permisos de administrador. En Ubuntu, Debian y las distribuciones basadas en ellas (Linux Mint, Pop!_OS...), los paquetes de CRAN se descargan ya compilados de Posit Package Manager, así que no hay que instalar librerías de desarrollo del sistema. En otras distribuciones se compilan desde CRAN, y entonces sí hacen falta esas librerías.

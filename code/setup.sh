@@ -16,7 +16,7 @@ echo "=============================================="
 
 # 1. Comprobar que R está instalado
 if ! command -v Rscript > /dev/null; then
-    echo "ERROR: no se encuentra R. Instálalo con: sudo apt install r-base r-base-dev"
+    echo "ERROR: no se encuentra R. Instala R 4.5 o posterior desde el repositorio de CRAN: https://cran.r-project.org/bin/linux/ubuntu/"
     exit 1
 fi
 echo "$(R --version | head -n 1)"
