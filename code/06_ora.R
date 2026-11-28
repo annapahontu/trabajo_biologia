@@ -100,8 +100,7 @@ leer_tabla <- function(archivo, columnas, sep, permitir_vacia = FALSE){
   tabla
 }
 
-cat("\n=== Paso 06: enriquecimiento funcional Gene Ontology (BP", if (opt$cc) ", y CC en el ORA global", ") ===\n", sep = "")
-cat("comprobando los resultados de los pasos 01, 02 y 04...\n")
+cat("Ontologías del ORA global:", if (opt$cc) "BP y CC" else "BP", "\n")
 hpo <- leer_tabla(file.path(opt$input, "hpo_genes.tsv"), c("ncbi_id", "gene_symbol"), "\t")
 
 hpo <- unique(hpo[, c("ncbi_id", "gene_symbol")])
@@ -118,7 +117,7 @@ if (!file.exists(archivo_fondo)){
 fondo <- readLines(archivo_fondo, warn= FALSE)
 
 validos <- !is.na(fondo) & trimws(fondo) != "" & trimws(fondo) != "-"
-cat("Entradas sin simbolo valido en el fondo HPO:", sum(!validos), "\n")
+cat("Entradas sin símbolo válido en el fondo HPO:", sum(!validos), "\n")
 
 fondo <- unique(trimws(fondo[validos]))
 
@@ -169,16 +168,16 @@ if(!dir.exists(opt$output)){
   stop("No se puede crear la carpeta de salida: ", opt$output)
 }
 
-cat("Genes HPO de entrada: ", nrow(hpo), "\n")
-cat("Genes en el fondo HPO proporcionado: ", length(fondo), "\n")
-if (!modo_puentes) cat("Se analizarán las redes originales de los umbrales: ", umbrales, "\n")
+cat("Genes HPO de entrada:", nrow(hpo), "\n")
+cat("Genes en el fondo HPO proporcionado:", length(fondo), "\n")
+if (!modo_puentes) cat("Se analizarán las redes originales de los umbrales:", umbrales, "\n")
 
 # 4. Sobrerepresentación con ORA 
 # ORA de una sola ontología (BP o CC)
 ora_una_ontologia <- function(genes, universo, carpeta, titulo, ont){
   dir.create(carpeta, recursive= TRUE, showWarnings = FALSE)
   cat("\n", titulo, "\n", sep= "")
-  cat("Genes de entrada: ", length(genes), "| Fondo proporcionado: ", length(universo), "\n")
+  cat("Genes de entrada:", length(genes), "| Fondo proporcionado:", length(universo), "\n")
 
   # suppressMessages quita el aviso "select() returned 1:many mapping" al pasar a símbolos
   resultado <- tryCatch(
@@ -229,13 +228,13 @@ ora_una_ontologia <- function(genes, universo, carpeta, titulo, ont){
   if (is.null(resultado)) {
       cat("No se obtuvo un resultado ORA. Revisa los mensajes sobre anotaciones y conjuntos elegibles.\n")
   } else if (nrow(tabla) == 0) {
-      cat("No hay terminos que superen los filtros del ORA. No se genera una figura.\n")
+      cat("No hay términos que superen los filtros del ORA. No se genera una figura.\n")
   } else {
-      cat("Terminos significativos antes de reducir redundancia:", nrow(tabla), "\n")
+      cat("Términos significativos antes de reducir redundancia:", nrow(tabla), "\n")
       go_simple <- suppressMessages(simplify(resultado))
       tabla_simple <- as.data.frame(go_simple)
-      cat("Terminos despues de simplify():", nrow(tabla_simple), "\n")
-      cat("Primeros terminos ordenados por p ajustado, con sus genes:\n")
+      cat("Términos después de simplify():", nrow(tabla_simple), "\n")
+      cat("Primeros términos ordenados por p ajustado, con sus genes:\n")
       tabla_mostrar <- tabla_simple[order(tabla_simple$p.adjust), ]
       print(head(tabla_mostrar[, c("Description", "Count", "GeneRatio", "p.adjust", "geneID")], 5),
             row.names = FALSE)
@@ -327,7 +326,7 @@ ora_por_clusters <- function(particion, universo, carpeta, titulo){
   # agrupacion de genes por comunidad
   genes_clusters <- split(particion$gene, particion$cluster)
 
-  cat("\n=== ORA por comunidades:", titulo, "===\n")
+  cat("\n--- ORA por comunidades:", titulo, "---\n")
   cat("Genes de la red usados como fondo:", length(universo), "\n")
   cat("Número de comunidades:", length(genes_clusters), "\n")
   cat("Genes de cada comunidad:\n")
@@ -412,4 +411,4 @@ if (!modo_puentes) {
   )
 }
 
-cat("\nResultados del ORA guardados en:", opt$output, "\n")
+cat("\nResultados guardados en:", opt$output, "\n")

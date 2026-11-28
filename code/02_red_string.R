@@ -19,7 +19,7 @@ option_list <- list(
 opt <- parse_args(OptionParser(option_list = option_list))
 
 if (is.null(opt$input) || is.null(opt$output)) {
-    stop(" Uso: Rscript code/02_red_string.R -i results/data/hpo_genes.tsv -o results/network")
+    stop("Uso: Rscript code/02_red_string.R -i results/data/hpo_genes.tsv -o results/network")
 }
 if (!file.exists(opt$input)) {
     stop("No se encuentra el archivo de entrada: ", opt$input, ". El paso 01 debe generar results/data/hpo_genes.tsv antes de ejecutar el paso 02.")
@@ -50,7 +50,7 @@ if (length(umbrales) == 0 || any(is.na(umbrales)) || any(umbrales < 0 | umbrales
 }
 resumen <- data.frame()
 
-cat("Genes HPO de entrada: ", length(unique(genes$gene_symbol)), "\n")
+cat("Genes HPO de entrada:", length(unique(genes$gene_symbol)), "\n")
 cat("STRING:", version_string, "Especie:", especie, "\n")
 
 # configuración de STRING con el umbral más bajo, los demás se filtran dentro del bucle
@@ -78,7 +78,7 @@ if (nrow(string_ids) == 0){
 
 # Obtención de interacciones para cada umbral
 for (umbral in umbrales){
-    cat("\n--- Umbral STRING:", umbral, " ---\n")
+    cat("\n--- Umbral", umbral, "---\n")
     carpeta_umbral <- file.path(opt$output, paste0("umbral_", umbral))
     dir.create(carpeta_umbral, recursive = TRUE, showWarnings = FALSE)
     
@@ -86,7 +86,7 @@ for (umbral in umbrales){
 
     # Comprobar genes no mapeados
     no_mapeados <- setdiff(genes$gene_symbol, string_ids$gene_symbol)
-    cat("HPO genes: ", nrow(genes), "\n")
+    cat("HPO genes:", nrow(genes), "\n")
     cat("Genes mapeados a STRING:", nrow(string_ids), "\n")
 
     if (length(no_mapeados) > 0){
@@ -187,7 +187,7 @@ for (umbral in umbrales){
     cat("Genes no mapeados a STRING:", length(no_mapeados), "\n")
     cat("Genes mapeados a STRING sin interacciones:", length(sin_interacciones), "\n")
     cat("Nodos:", vcount(g_umbral), "Aristas:", ecount(g_umbral), "\n")
-    cat("Componente mayor: ", componente_mayor, "\n")    
+    cat("Componente mayor:", componente_mayor, "\n")    
 }
 
 write.csv2(
@@ -195,6 +195,6 @@ write.csv2(
     file.path(opt$output, "sensibilidad_umbrales.csv"),
     row.names = FALSE
 )
-cat("Resumen de los umbrales:\n")
+cat("\nResumen de los umbrales:\n")
 print(resumen)
-cat("\nResultados guardados en:", file.path(opt$output, "sensibilidad_umbrales.csv"), "\n")
+cat("\nResultados guardados en:", opt$output, "\n")

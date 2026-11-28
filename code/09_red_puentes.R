@@ -79,3 +79,4 @@ plot(red, layout = layout_with_fr(red),
      vertex.size = 5, vertex.label = ifelse(es_puente, V(red)$name, NA),
      vertex.label.cex = 0.7, edge.width = 0.5, edge.color = "grey70")
 invisible(dev.off())
+cat("\nResultados guardados en:", opt$output, "\n")

@@ -79,7 +79,7 @@ comparacion <- data.frame()
 grupos_unidos <- data.frame()
 
 for (N in casos) {
-    cat("===Comparando redes con: ", N," puentes===\n")
+    cat("\n--- Red con", N, "puentes ---\n")
 
     if (N == 0) {
         carpeta_red <- file.path(opt$results,"network",paste0("umbral_", opt$umbral))

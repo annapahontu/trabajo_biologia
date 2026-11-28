@@ -48,6 +48,7 @@ dir.create(opt$output, recursive = TRUE, showWarnings = FALSE) # Directorio de s
 edges_df <- read.csv2(opt$input,stringsAsFactors = FALSE)
 g <- igraph::graph_from_data_frame(edges_df, directed = FALSE)
 g <- igraph::simplify(g, remove.loops = TRUE, remove.multiple = TRUE)
+cat("Red cargada:", vcount(g), "nodos y", ecount(g), "aristas\n")
 
 # 3. Métricas Globales (Ambos modos)
 # El modo rapido calcula sólo las métricas globales
@@ -73,10 +74,11 @@ metricas_globales <- data.frame(
 write.table(metricas_globales, file = file.path(opt$output, "metricas_globales.tsv"),
             sep = "\t", row.names = FALSE, quote = FALSE)
 
-cat("Métricas globales guardadas exitosamente.\n")
+cat("Métricas globales calculadas\n")
 
 if (opt$modo == "rapido") {
   cat("Modo rápido finalizado sin ejecutar modelos nulos ni robustez.\n")
+  cat("\nResultados guardados en:", opt$output, "\n")
   q("no")
 }
 
@@ -307,4 +309,4 @@ legend("topright", legend = c("Ataque a Hubs", "Remoción Aleatoria"),
        col = c("#0072B2", "#56B4E9"), lty = c(1, 2), lwd = 2)
 invisible(dev.off())
 
-cat("Script 03_topologia.R completado con éxito.\n")
+cat("\nResultados guardados en:", opt$output, "\n")

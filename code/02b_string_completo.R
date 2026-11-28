@@ -41,4 +41,4 @@ V(g)$gen <- proteinas$preferred_name[match(V(g)$name, proteinas$protein_external
 cat("Red de STRING (umbral", opt$umbral, "):", vcount(g), "proteínas y", ecount(g), "interacciones\n")
 
 saveRDS(g, opt$output)
-cat("Red guardada en:", opt$output, "\n")
+cat("\nResultados guardados en:", opt$output, "\n")

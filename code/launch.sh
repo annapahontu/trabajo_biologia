@@ -48,6 +48,10 @@ paso() {
     local inicio=$SECONDS
     shift
     PASO_ACTUAL="$nombre_log"
+    echo ""
+    echo "----------------------------------------------"
+    echo " Paso: $nombre_log"
+    echo "----------------------------------------------"
     "$@" 2>&1 | tee "$LOGS/$nombre_log.log"
     echo "Tiempo de $nombre_log: $((SECONDS - inicio)) s"
 }
@@ -61,8 +65,6 @@ echo "=============================================="
 # ===================================================
 
 # Genes y enfermedades del término HPO
-echo ""
-echo "Descargando genes de HPO"
 paso 01_descargar_hpo Rscript 01_descargar_hpo.R \
     --hpo "$HPO_ID" \
     --release "$HPO_RELEASE" \
@@ -169,10 +171,10 @@ paso 06_ora_bp Rscript 06_ora.R \
         -m 3 \
         -s 123
 
-    paso 06_ora_cc Rscript 06_ora.R \
+paso 06_ora_cc Rscript 06_ora.R \
         -i "$RES/data" \
         -o "$RES/ora" \
-        -u 400,600\
+        -u 400,600 \
         -m 3 \
         -s 123 \
         --cc

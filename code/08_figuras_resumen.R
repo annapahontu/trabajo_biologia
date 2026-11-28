@@ -77,7 +77,7 @@ for (col in names(columnas)) {
 invisible(dev.off())
 
 if (opt$solo_sensibilidad) {
-    cat("Embudo y sensibilidad guardados en:", opt$output, "\n")
+    cat("\nResultados guardados en:", opt$output, "\n")
     quit(status = 0)
 }
 
@@ -116,4 +116,4 @@ cat("\nGenes con mayor betweenness en cada umbral:\n")
 print(puentes, row.names = FALSE)
 write.table(puentes, file.path(opt$output, "top_betweenness.tsv"), sep = "\t", row.names = FALSE, quote = FALSE)
 
-cat("\nFiguras guardadas en:", opt$output, "\n")
+cat("\nResultados guardados en:", opt$output, "\n")

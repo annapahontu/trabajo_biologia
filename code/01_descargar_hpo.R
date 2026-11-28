@@ -182,4 +182,4 @@ resumen <- c(
 )
 writeLines(resumen, file.path(opt$output, "resumen_descarga.txt"))
 
-cat("\nArchivos guardados en", opt$output, "\n")
+cat("\nResultados guardados en:", opt$output, "\n")
