@@ -1,2 +1,113 @@
 
 \section{Resultados}
+
+\subsection{\textbf{Red de String}}
+
+Para establecer la red concreta de genes con la que trabajar se realizó un estudio explorativo de distintas redes del fenotipo HPO usando umbrales diferentes de la base de datos STRING. El HPO cuenta con 46 genes, de los cuales el umbral decidirá cuántos tienen interacciones significativas con otros. De las distintas redes se obtuvo por una serie de métricas que se resumen en la Tabla~\ref{tab:tabla_umbrales} y en la figura~\ref{fig:comparativa_umbrales}. 
+
+Se observa cómo a medida que aumenta el umbral se reduce el número de interacciones y genes con interacciones. Con el objetivo de tener más grupos para el enriquecimiento funcional, se seleccionó el umbral 600 para continuar el análisis computacional, ya que es la red de mayor umbral que tiene 7 componentes, el número máximo de componentes observados de todas las redes.
+
+\begin{table}[h!]
+	\begin{tabular}{ccccc}
+		Umbral  & Genes sin interacciones   & Interacciones & Componentes & Tamaño componente mayor\\ 
+		\hline
+		400 & 12 & 141 & 5 & 19\\
+		500 & 14 & 122 & 7 & 17\\
+		600 & 15 & 106 & 7 & 17 \\ 
+		700 & 18 & 96 & 6 & 17\\
+		800 & 21 & 83 & 6 & 15\\
+		\hline
+		\label{tab:tabla_umbrales}
+	\end{tabular}
+	\caption{Resumen de métricas de los grafos obtenidos de STRING con distintos umbrales}
+\end{table}
+
+\begin{figure}[h!]
+	\includegraphics[width=1\textwidth]{figures/sensibilidad_umbral.pdf}
+	\caption{Comparación de redes del HPO Ureteral duplication con distintos umbrales STRING. De izquierda a derecha: genes totales con interacciones relevantes del conjunto de 46 genes del HPO, interacciones totales entre dicho genes y número de conjuntos de genes con interacciones entre sí y aislados del resto.}
+	\label{fig:comparativa_umbrales}
+\end{figure}
+
+
+Adicionalmente, se seleccionó el umbral 400 como línea de control para comparar los resultados con la red de umbral 600 y poder observar las diferencias consecuentes del aumento de umbral. Con ellos se procedió a dibujar las redes de interacciones proteína-proteína (PPI) usando igraph para tener un primer esquema visual de ellos (figuras \ref{fig:red_umbral_400} y \ref{fig:red_umbral_600}).
+
+\begin{figure}[ht] 
+	\centering 
+	\begin{minipage}{0.45\textwidth} 
+		\centering 
+		\includegraphics[width=\linewidth]{figures/red_umbral_400.pdf} 
+		\small (a) Umbral 400 
+	\end{minipage} 
+	\hfill 
+	\begin{minipage}{0.45\textwidth} 
+		\centering \includegraphics[width=\linewidth]{figures/red_umbral_600.pdf} 
+		\small (b) Umbral 600 
+	\end{minipage} \caption{Redes de interacción proteína-proteína obtenidas con distintos umbrales de STRING.} \label{fig:redes_string} 
+\end{figure}
+
+
+\subsection{\textbf{Agrupamiento por clusters y comunidad de enlaces}}
+
+Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distintos algoritmos de clustering para detectar grupos funcionales de genes. Entre ellos, algunos requirieron de parámetros: la resolución de Louvain y Leiden se estableción en 1 y el número de semillas para Louvain en 100. Algunas características de cada método se resumen en la tabla \ref{tab:tabla_clustering}. La modularidad, que mide cuán conectados están los nodos dentro de su propio cluster frente a cuán conectados están con los demás clusters, se usó como métrica de calidad. Tres métodos coincidieron con la máxima modularidad obtenida: edge beteweenness, Louvain y Leiden. De ellos, se estableció el método Louvain como estándar para el análisis y se produjeron las gráficas de la figura \ref{fig:clusters}.
+
+\begin{table}[h!]
+	\begin{tabular}{cccc}
+		Método  & Nº clusters   & Tamaño componente mayor & Modularidad\\ 
+		\hline
+		Edge betweenness & 6 & 17 & 0.185 \\
+		Walktrap & 7 & 17 & 0.179\\
+		Fast greedy & 6 & 16 & 0.178\\
+		Louvain & 6 & 17 & 0.185\\ 
+		Leiden & 6 & 17 & 0.185\\
+		Infomap & 7 & 17 & 0.179\\
+		Label map & 6 & 19 & 0.167\\
+		\hline
+		\label{tab:tabla_clustering}
+	\end{tabular}
+	\caption{Resumen de métricas de los resultados de distintos algoritmos de clustering para la red principal (umbral 600)}
+\end{table}
+
+\begin{figure}[ht] 
+	\centering 
+	\begin{minipage}{0.8\textwidth} 
+		\centering 
+		\includegraphics[width=\linewidth]{figures/red_clusters_600.pdf} 
+		\small (a) Umbral 600 
+	\end{minipage} 
+	\hfill 
+	\begin{minipage}{0.8\textwidth} 
+		\centering \includegraphics[width=\linewidth]{figures/red_clusters_400.pdf} 
+		\small (b) Umbral 400 
+	\end{minipage} \caption{Redes resultantes tras ejecutar el algoritmo de clustering sobre las redes PPI del HPO Ureteral duplication.} \label{fig:clusters} 
+\end{figure}
+
+
+Luego, se realizó un análisis de comunidades de enlace con la intención de identificar grupos solapados, es decir, que comparten genes. Se identificaron cuatro comunidades, todos los que tienen más de dos nodos, de los cuales sólo dos se solapan en los genes CC2D2A, CEP290, RPGRIP1L y TMEM67.
+
+\begin{figure}[ht] 
+	\centering 
+	\begin{minipage}{0.8\textwidth} 
+		\centering 
+		\includegraphics[width=\linewidth]{figures/red_comunidades_enlaces_600.pdf} 
+		\small (a) Umbral 600 
+	\end{minipage} 
+	\hfill 
+	\begin{minipage}{0.8\textwidth} 
+		\centering \includegraphics[width=\linewidth]{figures/red_comunidades_enlaces_400.pdf} 
+		\small (b) Umbral 400 
+	\end{minipage} \caption{Comunidades enlaces.} \label{fig:comunidades_enlaces} 
+\end{figure}
+
+\subsection{Enriquecimiento funcional}
+
+El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura \ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula.
+
+\begin{figure}[h!]
+	\includegraphics[width=1\textwidth]{figures/dotplot_GO_combinado.pdf}
+	\caption{Resultados del enriquecimiento funcional de los genes del fenotipo HPO Ureteral duplication usando las ontologías Biological Process y Cellular Component de Gene Onthology.}
+	\label{fig:ORA}
+\end{figure}
+
+
+
+
