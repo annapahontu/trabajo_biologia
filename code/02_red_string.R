@@ -174,11 +174,11 @@ for (umbral in umbrales){
         pdf(file.path(carpeta_umbral, paste0("red_umbral_", umbral, ".pdf")),
             width = 8, height = 8, pointsize = 12)
         set.seed(semilla)
-        layout <- layout_with_fr(g_umbral)
-       
-        plot(g_umbral, layout = layout, vertex.color = "#56B4E9", edge.color = "grey70",
-             vertex.label.color = "black",
-            vertex.label.cex = 0.7, vertex.size = 5)
+        layout <- layout_components(g_umbral, layout = layout_with_fr)
+        par(mar = c(0, 0, 0, 0))
+        plot(g_umbral, layout = layout, vertex.color = "#A6CEE3", edge.color = "grey75",
+             vertex.label.color = "black", vertex.label.family = "sans", vertex.frame.color = "grey40",
+             vertex.label.cex = 0.8, vertex.size = 9 + 2 * sqrt(degree(g_umbral)), margin = 0)
         dev.off()
     } else {
         cat("No se puede generar la figura de la red STRING para el umbral", umbral, "ya que no hay nodos en la red.\n")
