@@ -98,16 +98,168 @@ Luego, se realizó un análisis de comunidades de enlace con la intención de id
 	\end{minipage} \caption{Comunidades enlaces.} \label{fig:comunidades_enlaces} 
 \end{figure}
 
-\subsection{Enriquecimiento funcional}
+\subsection{\textbf{Enriquecimiento funcional}}
 
-El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura \ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula.
+El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura \ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula. Los resultados más relevantes se resumen en las tablas \ref{tab:ora_global_BP}) y \ref{tab:ora_global_CC}). Se observan varios grupos funcionales relacionados al cilio y a la zona de transición ciliar.
+
+\begin{table}[ht] 
+	\centering  
+	\small 
+	\begin{tabular}{p{4cm}cccc} 
+		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
+		\hline protein localization to ciliary transition zone & 14/46 & 19/5157 & 82.61 & $2.19 \times 10^{-23}$ \\
+		protein localization to cilium & 15/46 & 59/5157 & 28.50 & $1.87 \times 10^{-16}$ \\
+		cilium assembly & 18/46 & 221/5157 & 9.13 & $3.32 \times 10^{-11}$ \\
+	    cilium organization & 18/46 & 233/5157 & 8.66 & $6.28 \times 10^{-11}$ \\
+		plasma membrane bounded cell projection assembly & 18/46 & 283/5157 & 7.13 & $1.43 \times 10^{-9}$ \\
+		cell projection assembly & 18/46 & 289/5157 & 6.98 & $1.71 \times 10^{-9}$ \\ 
+		smoothened signaling pathway & 9/46 & 68/5157 & 14.84 & $6.41 \times 10^{-7}$ \\
+		non-motile cilium assembly & 7/46 & 32/5157 & 24.52 & $8.52 \times 10^{-7}$ \\
+	    protein localization to organelle & 17/46 & 394/5157 & 4.84 & $1.55 \times 10^{-6}$ \\
+		organelle assembly & 18/46 & 461/5157 & 4.38 & $2.18 \times 10^{-6}$ \\
+		Wnt signaling pathway & 10/46 & 191/5157 & 5.87 & $3.81 \times 10^{-4}$ \\ 
+	    \hline 
+	    \label{tab:ora_global_BP}
+    \end{tabular} 
+    \caption{Términos GO Biological Process significativamente enriquecidos en el ORA global. De los 16 términos GO que se han encontrado, se han seleccionado los que tienen más de 6 genes anotados.} 
+\end{table}
+
+\begin{table}[ht] 
+	\centering 
+	\small 
+	\begin{tabular}{p{4cm}cccc} 
+		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
+		\hline MKS complex & 11/46 & 12/5201 & 103.64 & $1.21 \times 10^{-20}$ \\ 
+		ciliary transition zone & 16/46 & 53/5201 & 34.13 & $6.37 \times 10^{-20}$ \\ 
+		cilium & 19/46 & 411/5201 & 5.23 & $2.03 \times 10^{-8}$ \\ 
+		\hline 
+		\label{tab:ora_cc}
+	\end{tabular} 
+	\caption{Términos GO Cellular Component significativamente enriquecidos en el ORA global. De los 13 términos GO que se han encontrado, se han seleccionado los que tienen más de 5 genes anotados.}
+\end{table}
+
+A continuación se procedió a realizar el análisis de enriquecimiento funcional sobre los distintos clústers identificados en la red PPI. De los cuatro grupos de más de dos nodos, sólo en uno se encontraron términos significativos y se pudo realizar el análisis (tabla \ref{tab:ora_cluster}). Se observa que todos los términos tienen un GeneRatio de 1, indicando una gran homogeneidad funcional.
+
+\begin{table}[ht] 
+	\centering  
+	\small 
+	\begin{tabular}{p{4cm}cccc} 
+		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
+		\hline protein localization to ciliary transition zone & 11/11 & 14/31 & 2.21 & $2.06 \times 10^{-4}$ \\ 
+		protein localization to cilium & 11/11 & 15/31 & 2.07 & $3.87 \times 10^{-4}$ \\ 
+		cell projection assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
+		protein localization to organelle & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
+		cilium organization & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
+		cilium assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ organelle assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
+		plasma membrane bounded cell projection assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
+		intracellular protein localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
+		cell projection organization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ macromolecule localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
+		localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
+		plasma membrane bounded cell projection organization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
+		organelle organization & 11/11 & 21/31 & 1.48 & $1.25 \times 10^{-2}$ \\ 
+		cellular component assembly & 11/11 & 21/31 & 1.48 & $1.25 \times 10^{-2}$ \\ 
+		cellular component biogenesis & 11/11 & 21/31 & 1.48 & $1.25 \times 10^{-2}$ \\ 
+		\hline 
+		\label{tab:ora_cluster}
+	\end{tabular} 
+	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster ciliar.} 
+\end{table}
+
+\subsection{\textbf{Ampliación de la red con genes puente}}
+
+Puesto que la mayoría de grupos de la red PPI (figura \ref{fig:redes_string}) y de los clústers resultantes (figura \ref{fig:clusters}) constan de dos o tres genes , se propuso ampliar la red usando genes que no perteneciesen al HPO estudiado. Para ello, primero se calculó la distancia de dichos grupos entre ellos y entre los genes del HPO que no entraron en la red PPI, obteniendo la figura \ref{fig:distancia_grupos}. En ella se observa que la distancia entre dos elementos se encuentra en el rango de 2 a 4 genes intermedios.
 
 \begin{figure}[h!]
-	\includegraphics[width=1\textwidth]{figures/dotplot_GO_combinado.pdf}
-	\caption{Resultados del enriquecimiento funcional de los genes del fenotipo HPO Ureteral duplication usando las ontologías Biological Process y Cellular Component de Gene Onthology.}
-	\label{fig:ORA}
+	\includegraphics[width=1\textwidth]{figures/distancias_grupos.pdf}
+	\caption{Distancia entre clústers y genes del HPO fuera de la red PPI medida en número de genes intermedios en el camino más corto.}
+	\label{fig:distancia_grupos}
 \end{figure}
 
 
+Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura \ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes.
+
+
+\begin{figure}[h!]
+	\includegraphics[width=1\textwidth]{figures/comparacion_puentes.pdf}
+	\caption{Conectividad, número de clústers, modularidad y clústers con enriquecimiento funcional para la red PPI del HPO Ureteral duplication con la red ampliada usando 0, 3, 5 y 10 genes puente.}
+	\label{fig:comparacion_puentes}
+\end{figure}
+
+\begin{figure}[h!]
+	\includegraphics[width=1\textwidth]{figures/red_puentes_clusters_n_10.pdf}
+	\caption{Resultado del algoritmo de clustering sobre la red ampliada del HPO Ureteral duplication usando 10 genes puentes.}
+	\label{fig:clusters_puentes_n_10}
+\end{figure}
+
+
+\subsection{\textbf{Enriquecimiento funcional de los clústers expandidos con genes puentes}}
+
+El análisis de enriquecimiento funcional se realizó sobre los clústers obtenidos usando los genes puentes pero sin tener dichos genes puente en cuenta. Se consiguió identificar términos significativos en dos clústers, a diferencia del ORA realizado previo a la ampliación de la red (tabla \ref{tab:ORA_puentes_resumen}).
+
+\begin{table}[h!]
+	\begin{tabular}{cccc}
+		Clúster  & Nº genes   & Estado ORA & Bº de términos\\ 
+		\hline
+		1 & 18 & Con términos significativos & 16 \\
+		2 & 8 & Sin términos significativos & 0\\
+		3 & 4 & Con términos significativos & 12\\
+		4 & 6 & Sin términos significativos & 0\\ 
+		5 & 2 & Menos de 3 genes & No realizado\\
+		\hline
+		\label{tab:ORA_puentes_resumen}
+	\end{tabular}
+	\caption{Resumen del ORA realizado a los clústers de la red PPI ampliada con 10 genes puente.}
+\end{table}
+
+En el primer clúster (tabla \ref{tab:ora_puentes_cluster_1}) se observan términos muy similares a los del clúster analizado antes de ampliar la red (tabla \ref{tab:ora_cluster}), pero con un GeneRatio mucho mayor. En la tabla \ref{tab:ora_puentes_cluster_2} se resumen los resultados del segndo cluster, formado por los genes GATA6, KCTD1, NODAL y SOX17, que fueron unidos por el gen puente TEAP2C.
+
+\begin{table}[ht] 
+	\centering 
+	\small 
+	\begin{tabular}{p{4cm}cccc} 
+		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
+		\hline cell projection assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
+		cilium organization & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
+		cilium assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
+		organelle assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
+		plasma membrane bounded cell projection assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
+		protein localization to cilium & 15/18 & 15/38 & 2.11 & $5.71 \times 10^{-7}$ \\ 
+		protein localization to ciliary transition zone & 14/18 & 14/38 & 2.11 & $2.94 \times 10^{-6}$ \\ 
+		cell projection organization & 17/18 & 20/38 & 1.79 & $4.45 \times 10^{-6}$ \\ 
+		plasma membrane bounded cell projection organization & 17/18 & 20/38 & 1.79 & $4.45 \times 10^{-6}$ \\ 
+		protein localization to organelle & 15/18 & 17/38 & 1.86 & $3.57 \times 10^{-5}$ \\ 
+		organelle organization & 17/18 & 22/38 & 1.63 & $7.54 \times 10^{-5}$ \\ 
+		intracellular protein localization & 16/18 & 21/38 & 1.61 & $4.63 \times 10^{-4}$ \\ 
+		cellular component assembly & 17/18 & 24/38 & 1.50 & $6.89 \times 10^{-4}$ \\ 
+		cellular component biogenesis & 17/18 & 24/38 & 1.50 & $6.89 \times 10^{-4}$ \\ 
+		macromolecule localization & 16/18 & 22/38 & 1.54 & $1.14 \times 10^{-3}$ \\ 
+		localization & 16/18 & 22/38 & 1.54 & $1.14 \times 10^{-3}$ \\ \hline 
+	\end{tabular} 
+	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster principal de la red ampliada con genes puente.} 
+	\label{tab:ora_puentes_cluster_1}
+\end{table}
+
+
+\begin{table}[ht] 
+	\centering 
+	\small 
+	\begin{tabular}{p{4cm}cccc} 
+		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
+		\hline 
+		nucleobase-containing compound metabolic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
+		regulation of biosynthetic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
+		regulation of gene expression & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
+		regulation of macromolecule biosynthetic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
+		regulation of nucleobase-containing compound metabolic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ nucleic acid metabolic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ gene expression & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
+		regulation of metabolic process & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
+		regulation of macromolecule metabolic process & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
+		regulation of primary metabolic process & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
+		biosynthetic process & 4/4 & 13/38 & 2.92 & $3.96 \times 10^{-2}$ \\ 
+		macromolecule biosynthetic process & 4/4 & 13/38 & 2.92 & $3.96 \times 10^{-2}$ \\
+		 \hline 
+	\end{tabular} 
+	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster formado por GATA6, KCTD1, NODAL y SOX17.} 
+	\label{tab:ora_puentes_cluster_2} 
+\end{table}
 
 
