@@ -150,18 +150,23 @@ print(split(particion_final$gene, particion_final$cluster))
 
 # 7. Figura de la red coloreada por cluster
 set.seed(opt$semilla)
-layout<- layout_with_fr(g)
+# layout_components coloca cada componente con FR y luego los junta, así no quedan tan separados
+layout<- layout_components(g, layout = layout_with_fr)
 
-colores_clusters <- c("#0072B2", "#009E73", "#CC79A7", "#56B4E9", "#F0E442", "#332288",
-                      "#44AA99", "#999933", "#AA4499", "#88CCEE", "#117733", "#999999")
+# colores pálidos para que las etiquetas en negro se lean bien
+colores_clusters <- c("#A6CEE3", "#B2DF8A", "#CAB2D6", "#D9EDF7", "#FFF5A5", "#B3B3E6",
+                      "#A8DDD3", "#E0E0B0", "#E6C3DD", "#C6E7F5", "#C2E3C2", "#DDDDDD")
 n_cl <- length(final)
 if (n_cl > length(colores_clusters)) colores_clusters <- colorRampPalette(colores_clusters)(n_cl)
 colores_clusters <- colores_clusters[seq_len(n_cl)]
 
 pdf(file.path(opt$output, "red_clusters.pdf"), width = 9, height = 9, pointsize = 12)
-plot(final, g, layout = layout, vertex.size = 3 + 2 * sqrt(degree(g)), vertex.label.cex = 0.6, vertex.label.color = "black",
-     col = colores_clusters[membership(final)], mark.col = adjustcolor(colores_clusters, alpha.f = 0.3),
-     mark.border = colores_clusters, edge.color = ifelse(crossing(final, g), "#0072B2", "grey70"))
+par(mar = c(0, 0, 0, 0)) # sin márgenes para aprovechar toda la página
+plot(final, g, layout = layout, vertex.size = 9 + 2 * sqrt(degree(g)), vertex.label.cex = 0.8, vertex.label.color = "black",
+     vertex.label.family = "sans", vertex.frame.color = "grey40",
+     col = colores_clusters[membership(final)], mark.col = adjustcolor(colores_clusters, alpha.f = 0.25),
+     mark.border = "grey60", mark.expand = 8, edge.color = ifelse(crossing(final, g), "#0072B2", "grey75"),
+     margin = 0)
 # las aristas entre clusters distintos van en azul oscuro y las de dentro de un cluster en gris
 # el vertex.size es el tamaño del nodo según su grado (sqrt para que los hubs no salgan enormes)
 invisible(dev.off())

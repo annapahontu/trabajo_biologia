@@ -169,11 +169,12 @@ colores_aristas[!is.na(grupos_final)] <- colores_com[grupos_final[!is.na(grupos_
 colores_nodos <- rep("gray90", vcount(g))
 
 set.seed(opt$semilla)
-layout <- layout_with_fr(g)
-# el núcleo ciliar es muy denso, con la figura grande y nodos pequeños se leen mejor las etiquetas
-pdf(file.path(opt$output, "red_comunidades_enlaces.pdf"), width = 14, height = 14, pointsize = 12)
+layout <- layout_components(g, layout = layout_with_fr)
+pdf(file.path(opt$output, "red_comunidades_enlaces.pdf"), width = 9, height = 9, pointsize = 12)
+par(mar = c(0, 0, 0, 0))
 plot(g, layout = layout, edge.color = colores_aristas, edge.width = 2, vertex.color = colores_nodos,
-     vertex.size = 3, vertex.label.cex = 0.7, vertex.label.color = "black")
+     vertex.size = 9 + 2 * sqrt(degree(g)), vertex.label.cex = 0.8, vertex.label.color = "black",
+     vertex.label.family = "sans", vertex.frame.color = "grey40", margin = 0)
 invisible(dev.off())
 
 # 8. Genes puente frente a betweenness (solo con --metricas)
