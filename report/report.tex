@@ -21,7 +21,14 @@
 %% COMIENZO DEL DOCUMENTO                   %%
 %%                                          %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-
+% Espacio de 0,2 cm debajo de todas las subsecciones
+\makeatletter
+\renewcommand{\subsection}{%
+	\@startsection{subsection}{2}{\z@}%
+	{-\medskipamount}%
+	{0.2cm}%
+	{\sffamily\raggedright\nohyphen}}
+\makeatother
 \begin{document}
 
 	\begin{frontmatter}
