@@ -3,7 +3,7 @@
 
 \subsection{\textbf{Red de String}}
 
-Para establecer la red concreta de genes con la que trabajar se realizó un estudio explorativo de distintas redes del fenotipo HPO usando umbrales diferentes de la base de datos STRING. El HPO cuenta con 46 genes, de los cuales el umbral decidirá cuántos tienen interacciones significativas con otros. De las distintas redes se obtuvo por una serie de métricas que se resumen en la Tabla~\ref{tab:tabla_umbrales} y en la figura~\ref{fig:comparativa_umbrales}. 
+Para establecer la red concreta de genes con la que trabajar se realizó un estudio explorativo de distintas redes del fenotipo HPO usando umbrales diferentes de la base de datos STRING. El HPO cuenta con 46 genes, de los cuales el umbral decidirá cuántos tienen interacciones significativas con otros. De las distintas redes se obtuvo por una serie de métricas que se resumen en la tabla~\ref{tab:tabla_umbrales} y en la figura~\ref{fig:comparativa_umbrales}. 
 
 Se observa cómo a medida que aumenta el umbral se reduce el número de interacciones y genes con interacciones. Con el objetivo de tener más grupos para el enriquecimiento funcional, se seleccionó el umbral 600 para continuar el análisis computacional, ya que es la red de mayor umbral que tiene 7 componentes, el número máximo de componentes observados de todas las redes.
 
@@ -29,7 +29,7 @@ Se observa cómo a medida que aumenta el umbral se reduce el número de interacc
 \end{figure}
 
 
-Adicionalmente, se seleccionó el umbral 400 como línea de control para comparar los resultados con la red de umbral 600 y poder observar las diferencias consecuentes del aumento de umbral. Con ellos se procedió a dibujar las redes de interacciones proteína-proteína (PPI) usando igraph para tener un primer esquema visual de ellos (figuras \ref{fig:red_umbral_400} y \ref{fig:red_umbral_600}).
+Adicionalmente, se seleccionó el umbral 400 como línea de control para comparar los resultados con la red de umbral 600 y poder observar las diferencias consecuentes del aumento de umbral. Con ellos se procedió a dibujar las redes de interacciones proteína-proteína (PPI) usando igraph para tener un primer esquema visual de ellos (figuras~\ref{fig:red_umbral_400} y~\ref{fig:red_umbral_600}).
 
 \begin{figure}[ht] 
 	\centering 
@@ -48,7 +48,7 @@ Adicionalmente, se seleccionó el umbral 400 como línea de control para compara
 
 \subsection{\textbf{Agrupamiento por clusters y comunidad de enlaces}}
 
-Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distintos algoritmos de clustering para detectar grupos funcionales de genes. Entre ellos, algunos requirieron de parámetros: la resolución de Louvain y Leiden se estableción en 1 y el número de semillas para Louvain en 100. Algunas características de cada método se resumen en la tabla \ref{tab:tabla_clustering}. La modularidad, que mide cuán conectados están los nodos dentro de su propio cluster frente a cuán conectados están con los demás clusters, se usó como métrica de calidad. Tres métodos coincidieron con la máxima modularidad obtenida: edge beteweenness, Louvain y Leiden. De ellos, se estableció el método Louvain como estándar para el análisis y se produjeron las gráficas de la figura \ref{fig:clusters}.
+Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distintos algoritmos de clustering para detectar grupos funcionales de genes. Entre ellos, algunos requirieron de parámetros: la resolución de Louvain y Leiden se estableción en 1 y el número de semillas para Louvain en 100. Algunas características de cada método se resumen en la tabla~\ref{tab:tabla_clustering}. La modularidad, que mide cuán conectados están los nodos dentro de su propio cluster frente a cuán conectados están con los demás clusters, se usó como métrica de calidad. Tres métodos coincidieron con la máxima modularidad obtenida: edge beteweenness, Louvain y Leiden. De ellos, se estableció el método Louvain como estándar para el análisis y se produjeron las gráficas de la figura~\ref{fig:clusters}.
 
 \begin{table}[h!]
 	\begin{tabular}{cccc}
@@ -100,7 +100,7 @@ Luego, se realizó un análisis de comunidades de enlace con la intención de id
 
 \subsection{\textbf{Enriquecimiento funcional}}
 
-El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura \ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula. Los resultados más relevantes se resumen en las tablas \ref{tab:ora_global_BP}) y \ref{tab:ora_global_CC}). Se observan varios grupos funcionales relacionados al cilio y a la zona de transición ciliar.
+El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura~\ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula. Los resultados más relevantes se resumen en las tablas~\ref{tab:ora_global_BP}) y~\ref{tab:ora_global_CC}). Se observan varios grupos funcionales relacionados al cilio y a la zona de transición ciliar.
 
 \begin{table}[ht] 
 	\centering  
@@ -138,7 +138,7 @@ El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes de
 	\caption{Términos GO Cellular Component significativamente enriquecidos en el ORA global. De los 13 términos GO que se han encontrado, se han seleccionado los que tienen más de 5 genes anotados.}
 \end{table}
 
-A continuación se procedió a realizar el análisis de enriquecimiento funcional sobre los distintos clústers identificados en la red PPI. De los cuatro grupos de más de dos nodos, sólo en uno se encontraron términos significativos y se pudo realizar el análisis (tabla \ref{tab:ora_cluster}). Se observa que todos los términos tienen un GeneRatio de 1, indicando una gran homogeneidad funcional.
+A continuación se procedió a realizar el análisis de enriquecimiento funcional sobre los distintos clústers identificados en la red PPI. De los cuatro grupos de más de dos nodos, sólo en uno se encontraron términos significativos y se pudo realizar el análisis (tabla~\ref{tab:ora_cluster}). Se observa que todos los términos tienen un GeneRatio de 1, indicando una gran homogeneidad funcional.
 
 \begin{table}[ht] 
 	\centering  
@@ -167,7 +167,7 @@ A continuación se procedió a realizar el análisis de enriquecimiento funciona
 
 \subsection{\textbf{Ampliación de la red con genes puente}}
 
-Puesto que la mayoría de grupos de la red PPI (figura \ref{fig:redes_string}) y de los clústers resultantes (figura \ref{fig:clusters}) constan de dos o tres genes , se propuso ampliar la red usando genes que no perteneciesen al HPO estudiado. Para ello, primero se calculó la distancia de dichos grupos entre ellos y entre los genes del HPO que no entraron en la red PPI, obteniendo la figura \ref{fig:distancia_grupos}. En ella se observa que la distancia entre dos elementos se encuentra en el rango de 2 a 4 genes intermedios.
+Puesto que la mayoría de grupos de la red PPI (figura~\ref{fig:redes_string}) y de los clústers resultantes (figura~\ref{fig:clusters}) constan de dos o tres genes , se propuso ampliar la red usando genes que no perteneciesen al HPO estudiado. Para ello, primero se calculó la distancia de dichos grupos entre ellos y entre los genes del HPO que no entraron en la red PPI, obteniendo la figura~\ref{fig:distancia_grupos}. En ella se observa que la distancia entre dos elementos se encuentra en el rango de 2 a 4 genes intermedios.
 
 \begin{figure}[h!]
 	\includegraphics[width=1\textwidth]{figures/distancias_grupos.pdf}
@@ -176,7 +176,7 @@ Puesto que la mayoría de grupos de la red PPI (figura \ref{fig:redes_string}) y
 \end{figure}
 
 
-Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura \ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes.
+Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura~\ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes.
 
 
 \begin{figure}[h!]
@@ -194,7 +194,7 @@ Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo
 
 \subsection{\textbf{Enriquecimiento funcional de los clústers expandidos con genes puentes}}
 
-El análisis de enriquecimiento funcional se realizó sobre los clústers obtenidos usando los genes puentes pero sin tener dichos genes puente en cuenta. Se consiguió identificar términos significativos en dos clústers, a diferencia del ORA realizado previo a la ampliación de la red (tabla \ref{tab:ORA_puentes_resumen}).
+El análisis de enriquecimiento funcional se realizó sobre los clústers obtenidos usando los genes puentes pero sin tener dichos genes puente en cuenta. Se consiguió identificar términos significativos en dos clústers, a diferencia del ORA realizado previo a la ampliación de la red (tabla~\ref{tab:ORA_puentes_resumen}).
 
 \begin{table}[h!]
 	\begin{tabular}{cccc}
@@ -211,7 +211,7 @@ El análisis de enriquecimiento funcional se realizó sobre los clústers obteni
 	\caption{Resumen del ORA realizado a los clústers de la red PPI ampliada con 10 genes puente.}
 \end{table}
 
-En el primer clúster (tabla \ref{tab:ora_puentes_cluster_1}) se observan términos muy similares a los del clúster analizado antes de ampliar la red (tabla \ref{tab:ora_cluster}), pero con un GeneRatio mucho mayor. En la tabla \ref{tab:ora_puentes_cluster_2} se resumen los resultados del segndo cluster, formado por los genes GATA6, KCTD1, NODAL y SOX17, que fueron unidos por el gen puente TEAP2C.
+En el primer clúster (tabla~\ref{tab:ora_puentes_cluster_1}) se observan términos muy similares a los del clúster analizado antes de ampliar la red (tabla~\ref{tab:ora_cluster}), pero con un GeneRatio mucho mayor. En la tabla~\ref{tab:ora_puentes_cluster_2} se resumen los resultados del segndo cluster, formado por los genes GATA6, KCTD1, NODAL y SOX17, que fueron unidos por el gen puente TEAP2C.
 
 \begin{table}[ht] 
 	\centering 
