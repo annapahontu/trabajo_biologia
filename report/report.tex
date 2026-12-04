@@ -20,6 +20,9 @@
 % Pequeño espacio entre párrafos
 \setlength{\parskip}{0.5em}
 
+% Evita que LaTeX estire el texto para llenar la página cuando una figura pasa a la siguiente
+\raggedbottom
+
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%                                          %%
 %% COMIENZO DEL DOCUMENTO                   %%
@@ -69,7 +72,7 @@
 			addressref={aff1},
 			corref={aff1},
 			email={anaph05@uma.es}
-			]{\inits{A.P.}\fnm{Ana} \snm{Pahontu}}
+			]{\inits{A.P.}\fnm{Ana María} \snm{Pahontu}}
 			\author[
 			addressref={aff1},
 			email={javi120205@uma.es}
@@ -100,7 +103,7 @@
 		
 			\begin{abstract} % abstract
 			
-			La duplicación ureteral (HP:0000073) es una anomalía congénita frecuente del tracto urinario de base genética heterogénea. Se construyó en STRING la red de interacciones proteína-proteína de los 46 genes asociados, se analizó su topología frente a modelos nulos, se detectaron módulos mediante algoritmos de clustering y se estudió su enriquecimiento funcional. La red estuvo más agrupada de lo esperado por azar, con un módulo central de proteínas de la zona de transición ciliar. La incorporación de genes puente reveló un segundo módulo ligado a la regulación génica. Estos resultados apoyan una organización modular en la que destaca el cilio primario.
+			La duplicación ureteral (HP:0000073) es una anomalía congénita frecuente del tracto urinario de base genética heterogénea. Se construyó en STRING la red de interacciones proteína-proteína de los 46 genes asociados, se analizó su topología frente a modelos nulos, se detectaron módulos mediante algoritmos de clustering y se estudió su enriquecimiento funcional. La red estuvo más agrupada de lo esperado por azar, con un módulo central de proteínas de la zona de transición ciliar. La incorporación de genes puente reveló un segundo módulo ligado a la regulación génica. Estos resultados apoyan una organización en torno a un núcleo ciliar.
 			
 			\end{abstract}
 			
@@ -141,15 +144,18 @@
 	\begin{backmatter}
 	
 		\section*{Abreviaciones}%% if any
-			API: interfaz de programación de aplicaciones; BP: proceso biológico; CAKUT: anomalías congénitas del riñón y del tracto urinario; CC: componente celular; GO: Gene Ontology; HPO: Human Phenotype Ontology; NMI: información mutua normalizada; ORA: análisis de sobrerrepresentación; PPI: interacción proteína-proteína.
+			CAKUT: anomalías congénitas del riñón y del tracto urinario; GO: Gene Ontology; HPO: Human Phenotype Ontology; NMI: información mutua normalizada; ORA: análisis de sobrerrepresentación; PPI: interacción proteína-proteína.
 		
 		\section*{Disponibilidad de datos y materiales}%% if any
 			El código y los datos están disponibles en https://github.com/annapahontu/trabajo\_biologia.
 		
 		\section*{Contribución de los autores}
-			A.P.: coordinación del proyecto; descarga de genes de HPO, scripts de instalación y flujo de ejecución (\texttt{setup.sh}, \texttt{launch.sh}); red STRING completa, comunidades de enlaces, distancias entre clústeres y red ampliada con genes puente; ORA de componente celular y de la red ampliada; homogeneización de las figuras; README; redacción de los métodos de genes puente, herramientas, anexo y conclusiones.
+			A.M.P.: coordinación del proyecto; descarga de genes de HPO, scripts de instalación y flujo de ejecución (\texttt{setup.sh}, \texttt{launch.sh}); red STRING completa, comunidades de enlaces, distancias entre clústeres y red ampliada con genes puente; ORA de componente celular y de la red ampliada; homogeneización de las figuras; README; redacción de los métodos de genes puente, herramientas, anexo y conclusiones.
+			
 			J.G.O.: análisis topológico de la red y comparación con modelos nulos; comparación de redes con distinto número de genes puente; versión inicial del ORA y del README; redacción de Resultados y Discusión.
+			
 			A.H.S.: construcción de las redes de STRING por umbral y análisis de sensibilidad; desarrollo del ORA; organización del flujo de análisis; redacción de Materiales y Métodos.
+			
 			P.M.M.: detección de comunidades con siete algoritmos y evaluación de su estabilidad; figuras resumen; mejora del script de instalación y de las dependencias; unificación de los mensajes de salida; redacción del título, resumen e introducción. 
 		
 		

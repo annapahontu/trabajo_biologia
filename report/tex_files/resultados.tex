@@ -48,7 +48,7 @@ Adicionalmente, se seleccionó el umbral 400 como línea de control para compara
 	\label{fig:redes_string} 
 \end{figure}
 
-Se analizó la topología de la red seleccionada. En la tabla~\ref{tab:centralidades} se listan los nodos con grado mayor que 1 con la intención de encontrar centralidades. En la tabla~\ref{tab:modelos_nulos} se analizan modelos nulos para averiguar si la red presenta un nivel de agrupamiento significativamente superior al esperado por azar. Efectivamente, se observa una mejora considerable en transitividad y distancia media y no tanto en modularidad.
+Se analizó la topología de la red seleccionada. En la tabla~\ref{tab:centralidades} se listan los nodos con grado mayor que 1 con la intención de encontrar centralidades. En la tabla~\ref{tab:modelos_nulos} se analizan modelos nulos para averiguar si la red presenta un nivel de agrupamiento significativamente superior al esperado por azar. La transitividad fue significativamente mayor que en ambos modelos nulos, mientras que la modularidad solo superó a las redes con la misma secuencia de grados y no a las de Erdős--Rényi.
 
 \begin{table}[H] 
 	\centering  
@@ -224,22 +224,28 @@ Puesto que la mayoría de grupos de la red PPI (figura~\ref{fig:redes_string}) y
 \end{figure}
 
 
-Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura~\ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes. Los genes puentes encontrados para esta red son: \textit{TFAP2C}, \textit{INVS}, \textit{CPLANE1}, \textit{PIGB}, \textit{LEMD3}, \textit{WNT2B}, \textit{WNT16}, \textit{WNT3}, \textit{PLOD1} y \textit{RXRA}.
+Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura~\ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes. Los genes puentes encontrados para esta red son: \textit{TFAP2C}, \textit{INVS}, \textit{CPLANE1}, \textit{PIGB}, \textit{LEMD3}, \textit{WNT2B}, \textit{WNT16}, \textit{WNT3}, \textit{PLOD1} y \textit{RXRA}. La red ampliada con 10 puentes se agrupó en cinco clústeres (figura~\ref{fig:clusters_puentes_n_10}).
 
 
-\begin{figure}[h]
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
 	\centering
 	\includegraphics[width=0.8\textwidth]{figures/comparacion_puentes.pdf}
-	\caption{Conectividad, número de clústers, modularidad y clústers con enriquecimiento funcional para la red PPI del HPO Ureteral duplication con la red ampliada usando 0, 3, 5 y 10 genes puente.}
+	\par\smallskip
+	\captionof{figure}{Conectividad, número de clústers, modularidad y clústers con enriquecimiento funcional para la red PPI del HPO Ureteral duplication con la red ampliada usando 0, 3, 5 y 10 genes puente.}
 	\label{fig:comparacion_puentes}
-\end{figure}
+\end{minipage}
+\par\medskip
 
-\begin{figure}[h!]
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
 	\centering
-	\includegraphics[width=\hsize]{figures/red_puentes_clusters_n_10.pdf}
-	\caption{Resultado del algoritmo de clustering sobre la red ampliada del HPO Ureteral duplication usando 10 genes puentes.}
+	\includegraphics[width=0.8\linewidth]{figures/red_puentes_clusters_n_10.pdf}
+	\par\smallskip
+	\captionof{figure}{Resultado del algoritmo de clustering sobre la red ampliada del HPO Ureteral duplication usando 10 genes puentes.}
 	\label{fig:clusters_puentes_n_10}
-\end{figure}
+\end{minipage}
+\par\medskip
 
 
 \subsection{Enriquecimiento funcional de los clústers expandidos con genes puentes}
