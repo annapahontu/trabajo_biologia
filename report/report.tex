@@ -15,14 +15,35 @@
 %\usepackage[applemac]{inputenc} %applemac support if unicode package fails
 %\usepackage[latin1]{inputenc} %UNIX support if unicode package fails
 
-\setlength{\parskip}{0.5em}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%                                          %%
 %% COMIENZO DEL DOCUMENTO                   %%
 %%                                          %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Espacio de 0,2 cm debajo de todas las subsecciones
+% Espacio de 0,2 cm debajo de secciones y subsecciones
+\makeatletter
 
+\renewcommand{\section}{%
+	\@startsection{section}{1}{\z@}%
+	{-\medskipamount}%
+	{0.2cm}%
+	{\sffamily\large\bfseries\raggedright\nohyphen}}
+
+\renewcommand{\subsection}{%
+	\@startsection{subsection}{2}{\z@}%
+	{-\medskipamount}%
+	{0.2cm}%
+	{\sffamily\raggedright\nohyphen}}
+	
+\renewcommand{\subsubsection}{%
+	\@startsection{subsection}{2}{\z@}%
+	{-\medskipamount}%
+	{0.2cm}%
+	{\sffamily\raggedright\nohyphen}}
+
+\makeatother
 \begin{document}
 
 	\begin{frontmatter}
