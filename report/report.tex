@@ -11,6 +11,7 @@
 \usepackage{graphicx}
 \usepackage{capt-of}
 \usepackage{float}
+\usepackage{placeins}
 %\RequirePackage[numbers]{natbib}
 %\RequirePackage{hyperref}
 \usepackage[utf8]{inputenc} %unicode support
@@ -132,6 +133,7 @@
 	\input{tex_files/introduction.tex}
 	\input{tex_files/material_methods.tex}
 	\input{tex_files/resultados.tex}
+	\FloatBarrier % las figuras de Resultados no pasan a la Discusión
 	\input{tex_files/discusion.tex}
 	\input{tex_files/conclusiones.tex}
 	\input{tex_files/anexo.tex}

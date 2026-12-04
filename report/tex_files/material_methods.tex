@@ -5,27 +5,14 @@ En el desarrollo de este estudio se siguió un flujo de trabajo exploratorio, qu
 
 
 
-\par\medskip
-\noindent\begin{minipage}{\linewidth}
-	La Figura~\ref{fig:flujo_trabajo} resume las etapas del análisis.
-	\par\medskip
-	
+La Figura~\ref{fig:flujo_trabajo} resume las etapas del análisis.
+
+\begin{figure}[h!]
 	\centering
-	\includegraphics[
-	width=0.95\linewidth,
-	height=0.55\textheight,
-	keepaspectratio
-	]{figures/flujo_trabajo.pdf}
-	\par\smallskip
-	
-	\captionof{figure}{Flujo de trabajo del estudio: obtención
-		de datos, exploración de umbrales de confianza,
-		caracterización de las redes e incorporación de genes
-		puente. Los números identifican los scripts
-		correspondientes a cada etapa.}
+	\includegraphics[width=\hsize]{figures/flujo_trabajo.pdf}
+	\caption{Flujo de trabajo del estudio: obtención de datos, exploración de umbrales de confianza, caracterización de las redes e incorporación de genes puente. Los números identifican los scripts correspondientes a cada etapa.}
 	\label{fig:flujo_trabajo}
-\end{minipage}
-\par\medskip
+\end{figure}
 
 \subsection{Obtención de genes y anotaciones de HPO}
 En primer lugar, se obtuvieron los genes y las enfermedades asociados al fenotipo HP:0000073 mediante la API de HPO~\cite{Gargano2024}, consultada el 9 de noviembre de 2026. Se conservaron los símbolos de genes e identificadores de NCBI Gene, se eliminaron las entradas duplicadas y se ordenaron los genes por su símbolo. El conjunto resultante se utilizó como lista de genes semilla para posteriormente construir las redes de asociaciones entre proteínas de STRING.
