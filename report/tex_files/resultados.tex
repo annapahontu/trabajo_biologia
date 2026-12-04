@@ -17,9 +17,9 @@ Se observa cómo a medida que aumenta el umbral se reduce el número de interacc
 		700 & 18 & 96 & 6 & 17\\
 		800 & 21 & 83 & 6 & 15\\
 		\hline
-		\label{tab:tabla_umbrales}
 	\end{tabular}
 	\caption{Resumen de métricas de los grafos obtenidos de STRING con distintos umbrales}
+	\label{tab:tabla_umbrales}
 \end{table}
 
 \begin{figure}[h!]
@@ -29,7 +29,7 @@ Se observa cómo a medida que aumenta el umbral se reduce el número de interacc
 \end{figure}
 
 
-Adicionalmente, se seleccionó el umbral 400 como línea de control para comparar los resultados con la red de umbral 600 y poder observar las diferencias consecuentes del aumento de umbral. Con ellos se procedió a dibujar las redes de interacciones proteína-proteína (PPI) usando igraph para tener un primer esquema visual de ellos (figuras~\ref{fig:red_umbral_400} y~\ref{fig:red_umbral_600}).
+Adicionalmente, se seleccionó el umbral 400 como línea de control para comparar los resultados con la red de umbral 600 y poder observar las diferencias consecuentes del aumento de umbral. Con ellos se procedió a dibujar las redes de interacciones proteína-proteína (PPI) usando igraph para tener un primer esquema visual de ellos (figura~\ref{fig:redes_string}.
 
 \begin{figure}[ht] 
 	\centering 
@@ -42,29 +42,82 @@ Adicionalmente, se seleccionó el umbral 400 como línea de control para compara
 	\begin{minipage}{0.45\textwidth} 
 		\centering \includegraphics[width=\linewidth]{figures/red_umbral_600.pdf} 
 		\small (b) Umbral 600 
-	\end{minipage} \caption{Redes de interacción proteína-proteína obtenidas con distintos umbrales de STRING.} \label{fig:redes_string} 
+	\end{minipage} 
+	\caption{Redes de interacción proteína-proteína obtenidas con distintos umbrales de STRING.} 
+	\label{fig:redes_string} 
 \end{figure}
 
+Se analizó un análisis de la topología de la red seleccionada. En la tabla~\ref{tab:centralidades} se listan los nodos con grado mayor que 1 con la intención de encontrar centralidades. En la tabla~\ref{tab:modelos_nulos} se analizan modelos nulos para averiguar si la red presenta un nivel de agrupamiento significativamente superior al esperado por azar. Efectivamente, se observa una mejora considerable en transitividad y distancia media y no tanto en modularidad.
+
+\begin{table}[ht] 
+	\centering  
+	\small 
+	\begin{tabular}{lcccc} 
+		\textbf{Gen} & \textbf{Grado} & \textbf{Betweenness} & \textbf{Centralidad armónica} & \textbf{Closeness} \\ 
+		\hline
+		CEP290 & 16 & 15.42 & 16.0 & 0.0625 \\ 
+		CC2D2A & 15 & 10.25 & 15.5 & 0.0588 \\ 
+		RPGRIP1L & 15 & 7.92 & 15.5 & 0.0588 \\ 
+		TMEM67 & 14 & 3.75 & 15.0 & 0.0556 \\ 
+		B9D1 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		B9D2 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		MKS1 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		TCTN1 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		TCTN2 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		TMEM216 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		TMEM231 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		TMEM237 & 13 & 0.08 & 14.5 & 0.0526 \\ 
+		TMEM107 & 12 & 0.00 & 14.0 & 0.0500 \\ 
+		TCTN3 & 12 & 0.00 & 14.0 & 0.0500 \\ 
+		CSPP1 & 3 & 0.00 & 9.5 & 0.0345 \\ 
+		IFT140 & 3 & 0.00 & 9.5 & 0.0345 \\ 
+		GPC4 & 2 & 1.00 & 2.0 & NA \\ 
+		RPGRIP1 & 2 & 0.00 & 9.0 & 0.0333 \\ 
+		SOX17 & 2 & 1.00 & 2.0 & NA \\ 
+		\hline 
+	\end{tabular} 
+	\caption{Genes con grado superior a 1 y sus métricas de centralidad.}
+	\label{tab:centralidades} 
+\end{table} 
+
+\begin{table}[ht] 
+	\centering 
+	\begin{tabular}{lccc} 
+		\textbf{Métrica} & \textbf{Observado} & \textbf{$p_{GNM}$} & \textbf{$p_{rewire}$} \\ 
+		\hline 
+		Transitividad & 0.9081 & 0.001 & 0.001 \\ 
+		Distancia media & 1.2740 & 0.001 & 0.001 \\ 
+		Modularidad & 0.1646 & 1.000 & 0.001 \\ 
+		\hline 
+	\end{tabular} 
+	\caption{Comparación de las métricas de la red observada frente a modelos nulos GNM y rewire.} 
+	\label{tab:modelos_nulos}
+\end{table}
 
 \subsection{\textbf{Agrupamiento por clusters y comunidad de enlaces}}
 
-Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distintos algoritmos de clustering para detectar grupos funcionales de genes. Entre ellos, algunos requirieron de parámetros: la resolución de Louvain y Leiden se estableción en 1 y el número de semillas para Louvain en 100. Algunas características de cada método se resumen en la tabla~\ref{tab:tabla_clustering}. La modularidad, que mide cuán conectados están los nodos dentro de su propio cluster frente a cuán conectados están con los demás clusters, se usó como métrica de calidad. Tres métodos coincidieron con la máxima modularidad obtenida: edge beteweenness, Louvain y Leiden. De ellos, se estableció el método Louvain como estándar para el análisis y se produjeron las gráficas de la figura~\ref{fig:clusters}.
+Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distintos algoritmos de clustering para detectar grupos funcionales de genes. Entre ellos, algunos requirieron de parámetros: la resolución de Louvain y Leiden se estableción en 1 y el número de repeticiones para Louvain en 100. Algunas características de cada método se resumen en la tabla~\ref{tab:tabla_clustering}. La modularidad, que mide cuán conectados están los nodos dentro de su propio cluster frente a cuán conectados están con los demás clusters, se usó como métrica de calidad. Tres métodos coincidieron con la máxima modularidad obtenida: edge beteweenness, Louvain y Leiden. De ellos, se estableció el método Louvain como estándar para el análisis y se produjeron las gráficas de la figura~\ref{fig:clusters}.
 
-\begin{table}[h!]
-	\begin{tabular}{cccc}
-		Método  & Nº clusters   & Tamaño componente mayor & Modularidad\\ 
-		\hline
-		Edge betweenness & 6 & 17 & 0.185 \\
-		Walktrap & 7 & 17 & 0.179\\
-		Fast greedy & 6 & 16 & 0.178\\
-		Louvain & 6 & 17 & 0.185\\ 
-		Leiden & 6 & 17 & 0.185\\
-		Infomap & 7 & 17 & 0.179\\
-		Label map & 6 & 19 & 0.167\\
-		\hline
-		\label{tab:tabla_clustering}
-	\end{tabular}
+
+\begin{table}[ht] 
+	\centering 
+	\caption{Comparación de los algoritmos de detección de comunidades aplicados a la red.} 
+	\label{tab:comparacion_clustering}
+	 \begin{tabular}{lccc} 
+		\hline 
+		\textbf{Método} & \textbf{Nº de clusters} & \textbf{Cluster mayor} & \textbf{Modularidad} \\ 
+		\hline 
+		Edge Betweenness & 7 & 17 & 0.1442 \\ 
+		Walktrap & 7 & 17 & 0.1442 \\ 
+		Fast Greedy & 8 & 10 & 0.1541 \\ 
+		Louvain & 8 & 11 & 0.1646 \\ 
+		Leiden & 8 & 11 & 0.1646 \\ 
+		Infomap & 7 & 17 & 0.1442 \\ 
+		Label Propagation & 7 & 17 & 0.1442 \\ 
+		\hline 
+	\end{tabular} 
 	\caption{Resumen de métricas de los resultados de distintos algoritmos de clustering para la red principal (umbral 600)}
+	\label{tab:tabla_clustering}
 \end{table}
 
 \begin{figure}[ht] 
@@ -78,7 +131,9 @@ Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distin
 	\begin{minipage}{0.8\textwidth} 
 		\centering \includegraphics[width=\linewidth]{figures/red_clusters_400.pdf} 
 		\small (b) Umbral 400 
-	\end{minipage} \caption{Redes resultantes tras ejecutar el algoritmo de clustering sobre las redes PPI del HPO Ureteral duplication.} \label{fig:clusters} 
+	\end{minipage} 
+	\caption{Redes resultantes tras ejecutar el algoritmo de clustering sobre las redes PPI del HPO Ureteral duplication.} 
+	\label{fig:clusters} 
 \end{figure}
 
 
@@ -95,79 +150,70 @@ Luego, se realizó un análisis de comunidades de enlace con la intención de id
 	\begin{minipage}{0.8\textwidth} 
 		\centering \includegraphics[width=\linewidth]{figures/red_comunidades_enlaces_400.pdf} 
 		\small (b) Umbral 400 
-	\end{minipage} \caption{Comunidades enlaces.} \label{fig:comunidades_enlaces} 
+	\end{minipage} 
+	\caption{Comunidades enlaces obtenidas de las redes PPI con distintos umbrales de STRING del HPO Ureteral duplication.} 
+	\label{fig:comunidades_enlaces} 
 \end{figure}
 
 \subsection{\textbf{Enriquecimiento funcional}}
 
-El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura~\ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula. Los resultados más relevantes se resumen en las tablas~\ref{tab:ora_global_BP}) y~\ref{tab:ora_global_CC}). Se observan varios grupos funcionales relacionados al cilio y a la zona de transición ciliar.
-
-\begin{table}[ht] 
-	\centering  
-	\small 
-	\begin{tabular}{p{4cm}cccc} 
-		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
-		\hline protein localization to ciliary transition zone & 14/46 & 19/5157 & 82.61 & $2.19 \times 10^{-23}$ \\
-		protein localization to cilium & 15/46 & 59/5157 & 28.50 & $1.87 \times 10^{-16}$ \\
-		cilium assembly & 18/46 & 221/5157 & 9.13 & $3.32 \times 10^{-11}$ \\
-	    cilium organization & 18/46 & 233/5157 & 8.66 & $6.28 \times 10^{-11}$ \\
-		plasma membrane bounded cell projection assembly & 18/46 & 283/5157 & 7.13 & $1.43 \times 10^{-9}$ \\
-		cell projection assembly & 18/46 & 289/5157 & 6.98 & $1.71 \times 10^{-9}$ \\ 
-		smoothened signaling pathway & 9/46 & 68/5157 & 14.84 & $6.41 \times 10^{-7}$ \\
-		non-motile cilium assembly & 7/46 & 32/5157 & 24.52 & $8.52 \times 10^{-7}$ \\
-	    protein localization to organelle & 17/46 & 394/5157 & 4.84 & $1.55 \times 10^{-6}$ \\
-		organelle assembly & 18/46 & 461/5157 & 4.38 & $2.18 \times 10^{-6}$ \\
-		Wnt signaling pathway & 10/46 & 191/5157 & 5.87 & $3.81 \times 10^{-4}$ \\ 
-	    \hline 
-	    \label{tab:ora_global_BP}
-    \end{tabular} 
-    \caption{Términos GO Biological Process significativamente enriquecidos en el ORA global. De los 16 términos GO que se han encontrado, se han seleccionado los que tienen más de 6 genes anotados.} 
-\end{table}
+El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura~\ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula. Los resultados más relevantes se resumen en las tablas~\ref{tab:ora_global_BP}) y~\ref{tab:ora_cc}). Se observan varios grupos funcionales relacionados al cilio y a la zona de transición ciliar.
 
 \begin{table}[ht] 
 	\centering 
-	\small 
+ 
+	\begin{tabular}{p{6.5cm}cccc}  
+		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
+		\hline 
+		protein localization to ciliary transition zone & 14/46 & 19/5157 & 82.61 & $2.19 \times 10^{-23}$ \\ 
+		cilium assembly & 18/46 & 221/5157 & 9.13 & $3.32 \times 10^{-11}$ \\ 
+		cilium organization & 18/46 & 233/5157 & 8.66 & $6.28 \times 10^{-11}$ \\ 
+		smoothened signaling pathway & 9/46 & 68/5157 & 14.84 & $6.41 \times 10^{-7}$ \\ 
+		organelle assembly & 18/46 & 461/5157 & 4.38 & $2.18 \times 10^{-6}$ \\ 
+		photoreceptor cell development & 4/46 & 23/5157 & 19.50 & $3.09 \times 10^{-3}$ \\ 
+		\hline 
+	\end{tabular} 
+	\caption{Términos GO Biological Process más representativos obtenidos en el ORA global.} 
+	\label{tab:ora_global_BP}
+\end{table}
+
+
+\begin{table}[ht] 
+	\centering 
 	\begin{tabular}{p{4cm}cccc} 
 		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
-		\hline MKS complex & 11/46 & 12/5201 & 103.64 & $1.21 \times 10^{-20}$ \\ 
-		ciliary transition zone & 16/46 & 53/5201 & 34.13 & $6.37 \times 10^{-20}$ \\ 
-		cilium & 19/46 & 411/5201 & 5.23 & $2.03 \times 10^{-8}$ \\ 
 		\hline 
-		\label{tab:ora_cc}
+		MKS complex & 11/46 & 12/5201 & 103.64 & $1.21 \times 10^{-20}$ \\
+		ciliary membrane & 5/46 & 52/5201 & 10.87 & $2.34 \times 10^{-3}$ \\ 
+		centrosome & 8/46 & 261/5201 & 3.47 & $3.17 \times 10^{-2}$ \\ 
+		axoneme & 5/46 & 110/5201 & 5.14 & $3.77 \times 10^{-2}$ \\ 
+		nuclear speck & 5/46 & 118/5201 & 4.79 & $3.93 \times 10^{-2}$ \\ 
+		\hline 
 	\end{tabular} 
-	\caption{Términos GO Cellular Component significativamente enriquecidos en el ORA global. De los 13 términos GO que se han encontrado, se han seleccionado los que tienen más de 5 genes anotados.}
+	\caption{Términos GO Cellular Component más representativos obtenidos en el ORA global.} 
+	\label{tab:ora_cc} 
 \end{table}
 
 A continuación se procedió a realizar el análisis de enriquecimiento funcional sobre los distintos clústers identificados en la red PPI. De los cuatro grupos de más de dos nodos, sólo en uno se encontraron términos significativos y se pudo realizar el análisis (tabla~\ref{tab:ora_cluster}). Se observa que todos los términos tienen un GeneRatio de 1, indicando una gran homogeneidad funcional.
 
+
 \begin{table}[ht] 
-	\centering  
-	\small 
-	\begin{tabular}{p{4cm}cccc} 
+	\centering 
+	\begin{tabular}{p{6.5cm}cccc} 
 		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
-		\hline protein localization to ciliary transition zone & 11/11 & 14/31 & 2.21 & $2.06 \times 10^{-4}$ \\ 
-		protein localization to cilium & 11/11 & 15/31 & 2.07 & $3.87 \times 10^{-4}$ \\ 
-		cell projection assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
-		protein localization to organelle & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
-		cilium organization & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
-		cilium assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ organelle assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
-		plasma membrane bounded cell projection assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
-		intracellular protein localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
-		cell projection organization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ macromolecule localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
-		localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
-		plasma membrane bounded cell projection organization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
-		organelle organization & 11/11 & 21/31 & 1.48 & $1.25 \times 10^{-2}$ \\ 
-		cellular component assembly & 11/11 & 21/31 & 1.48 & $1.25 \times 10^{-2}$ \\ 
-		cellular component biogenesis & 11/11 & 21/31 & 1.48 & $1.25 \times 10^{-2}$ \\ 
 		\hline 
-		\label{tab:ora_cluster}
+		protein localization to ciliary transition zone & 11/11 & 14/31 & 2.21 & $2.06 \times 10^{-4}$ \\ 
+		cilium assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
+		intracellular protein localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
+		\hline 
 	\end{tabular} 
-	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster ciliar.} 
+	\caption{Términos GO Biological Process significativamente enriquecidos en el módulo identificado mediante clustering.} 
+	\label{tab:ora_cluster} 
 \end{table}
 
 \subsection{\textbf{Ampliación de la red con genes puente}}
 
-Puesto que la mayoría de grupos de la red PPI (figura~\ref{fig:redes_string}) y de los clústers resultantes (figura~\ref{fig:clusters}) constan de dos o tres genes , se propuso ampliar la red usando genes que no perteneciesen al HPO estudiado. Para ello, primero se calculó la distancia de dichos grupos entre ellos y entre los genes del HPO que no entraron en la red PPI, obteniendo la figura~\ref{fig:distancia_grupos}. En ella se observa que la distancia entre dos elementos se encuentra en el rango de 2 a 4 genes intermedios.
+Puesto que la mayoría de grupos de la red PPI (figura~\ref{fig:redes_string}) y de los clústers resultantes (figura~\ref{fig:clusters}) constan de dos o tres genes , se propuso ampliar la red usando genes que no perteneciesen al HPO estudiado. Para ello, primero se calculó la distancia de dichos grupos entre ellos y entre los genes del HPO que no entraron en la red PPI, obteniendo la figura~\ref{fig:distancia_grupos}. En ella se observa que la distancia entre dos elementos se encuentra en el rango de 2 a 4 aristas intermedias, es decir, de 1 a 3 genes de distancia.
 
 \begin{figure}[h!]
 	\includegraphics[width=1\textwidth]{figures/distancias_grupos.pdf}
@@ -176,7 +222,7 @@ Puesto que la mayoría de grupos de la red PPI (figura~\ref{fig:redes_string}) y
 \end{figure}
 
 
-Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura~\ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes.
+Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura~\ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes. Los genes puentes encontrados para esta red son: \textit{TFAP2C}, \textit{INVS}, \textit{CPLANE1}, \textit{PIGB}, \textit{LEMD3}, \textit{WNT2B}, \textit{WNT16}, \textit{WNT3}, \textit{PLOD1} Y \textit{RXRA}.
 
 
 \begin{figure}[h!]
@@ -206,57 +252,37 @@ El análisis de enriquecimiento funcional se realizó sobre los clústers obteni
 		4 & 6 & Sin términos significativos & 0\\ 
 		5 & 2 & Menos de 3 genes & No realizado\\
 		\hline
-		\label{tab:ORA_puentes_resumen}
 	\end{tabular}
 	\caption{Resumen del ORA realizado a los clústers de la red PPI ampliada con 10 genes puente.}
+	\label{tab:ORA_puentes_resumen}
 \end{table}
 
-En el primer clúster (tabla~\ref{tab:ora_puentes_cluster_1}) se observan términos muy similares a los del clúster analizado antes de ampliar la red (tabla~\ref{tab:ora_cluster}), pero con un GeneRatio mucho mayor. En la tabla~\ref{tab:ora_puentes_cluster_2} se resumen los resultados del segndo cluster, formado por los genes GATA6, KCTD1, NODAL y SOX17, que fueron unidos por el gen puente TEAP2C.
+En el primer clúster (tabla~\ref{tab:ora_puentes_cluster_1}) se observan términos muy similares a los del clúster analizado antes de ampliar la red (tabla~\ref{tab:ora_cluster}), pero con un mayor número de genes. En la tabla~\ref{tab:ora_puentes_cluster_2} se resumen los resultados del tercer cluster, formado por los genes GATA6, KCTD1, NODAL y SOX17, que fueron unidos por el gen puente TFAP2C.
 
 \begin{table}[ht] 
 	\centering 
-	\small 
-	\begin{tabular}{p{4cm}cccc} 
+	\begin{tabular}{p{6.5cm}cccc} 
 		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
-		\hline cell projection assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
-		cilium organization & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
+		\hline 
 		cilium assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
-		organelle assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
-		plasma membrane bounded cell projection assembly & 17/18 & 18/38 & 1.99 & $1.40 \times 10^{-7}$ \\ 
 		protein localization to cilium & 15/18 & 15/38 & 2.11 & $5.71 \times 10^{-7}$ \\ 
-		protein localization to ciliary transition zone & 14/18 & 14/38 & 2.11 & $2.94 \times 10^{-6}$ \\ 
-		cell projection organization & 17/18 & 20/38 & 1.79 & $4.45 \times 10^{-6}$ \\ 
-		plasma membrane bounded cell projection organization & 17/18 & 20/38 & 1.79 & $4.45 \times 10^{-6}$ \\ 
-		protein localization to organelle & 15/18 & 17/38 & 1.86 & $3.57 \times 10^{-5}$ \\ 
-		organelle organization & 17/18 & 22/38 & 1.63 & $7.54 \times 10^{-5}$ \\ 
 		intracellular protein localization & 16/18 & 21/38 & 1.61 & $4.63 \times 10^{-4}$ \\ 
-		cellular component assembly & 17/18 & 24/38 & 1.50 & $6.89 \times 10^{-4}$ \\ 
-		cellular component biogenesis & 17/18 & 24/38 & 1.50 & $6.89 \times 10^{-4}$ \\ 
-		macromolecule localization & 16/18 & 22/38 & 1.54 & $1.14 \times 10^{-3}$ \\ 
-		localization & 16/18 & 22/38 & 1.54 & $1.14 \times 10^{-3}$ \\ \hline 
+		\hline 
 	\end{tabular} 
 	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster principal de la red ampliada con genes puente.} 
 	\label{tab:ora_puentes_cluster_1}
 \end{table}
 
-
 \begin{table}[ht] 
-	\centering 
-	\small 
-	\begin{tabular}{p{4cm}cccc} 
-		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
-		\hline 
-		nucleobase-containing compound metabolic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
+	\centering  
+	\begin{tabular}{p{6.5cm}cccc} \hline \textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ \hline 
 		regulation of biosynthetic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
 		regulation of gene expression & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
-		regulation of macromolecule biosynthetic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
-		regulation of nucleobase-containing compound metabolic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ nucleic acid metabolic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ gene expression & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
-		regulation of metabolic process & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
-		regulation of macromolecule metabolic process & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
-		regulation of primary metabolic process & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
+		regulation of nucleobase-containing compound metabolic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
+		gene expression & 4/4 & 12/38 & 3.17 & $3.29 \times 10^{-2}$ \\ 
 		biosynthetic process & 4/4 & 13/38 & 2.92 & $3.96 \times 10^{-2}$ \\ 
-		macromolecule biosynthetic process & 4/4 & 13/38 & 2.92 & $3.96 \times 10^{-2}$ \\
-		 \hline 
+		macromolecule biosynthetic process & 4/4 & 13/38 & 2.92 & $3.96 \times 10^{-2}$ \\ 
+		\hline 
 	\end{tabular} 
 	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster formado por GATA6, KCTD1, NODAL y SOX17.} 
 	\label{tab:ora_puentes_cluster_2} 
