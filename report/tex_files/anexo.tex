@@ -1,2 +1,33 @@
 \section{Anexos}
 
+\subsection{Anexo A. Entorno de ejecución}
+\label{sec:anexo_entorno}
+
+La Tabla~\ref{tab:paquetes} recoge los paquetes de R empleados en el análisis, junto con la versión instalada por \texttt{setup.sh}, el repositorio del que procede y su función en el flujo de trabajo. Se incluyen también las dependencias de Bioconductor que intervienen directamente en el análisis funcional, aunque no se carguen de forma explícita en los scripts. La relación completa de paquetes cargados en cada ejecución, incluidas todas sus dependencias, se genera automáticamente en \texttt{results/\allowbreak session\_info.txt}.
+
+\begin{table}[h!]
+	\small
+	\begin{tabular}{p{2.6cm} p{1.3cm} p{1.9cm} p{5.2cm}}
+		\hline
+		\textbf{Paquete} & \textbf{Versión} & \textbf{Origen} & \textbf{Función en el análisis} \\
+		\hline
+		R~\cite{RCoreTeam2025} & 4.5.2 & CRAN & Entorno de ejecución de todos los scripts \\
+		BiocManager~\cite{Morgan2025} & 1.30.27 & CRAN & Instalación de los paquetes de Bioconductor 3.22 \\
+		optparse~\cite{Davis2026} & 1.8.2 & CRAN & Lectura de los parámetros de cada script \\
+		httr~\cite{Wickham2026} & 1.4.9 & CRAN & Consultas a la API de HPO \\
+		jsonlite~\cite{Ooms2014} & 2.0.0 & CRAN & Procesado de las respuestas en formato JSON \\
+		STRINGdb~\cite{Szklarczyk2025} & 2.22.0 & Bioconductor & Mapeo de genes y descarga de las asociaciones de STRING 12.5 \\
+		igraph~\cite{Csardi2006} & 2.3.4 & CRAN & Construcción de las redes, topología, comunidades, distancias y caminos mínimos \\
+		clusterProfiler~\cite{Yu2012,Wu2021} & 4.18.4 & Bioconductor & Análisis de sobrerrepresentación de términos GO y simplificación de términos \\
+		DOSE~\cite{Yu2015} & 4.4.0 & Bioconductor & Contraste hipergeométrico utilizado por \texttt{clusterProfiler} \\
+		GOSemSim~\cite{Yu2010} & 2.36.0 & Bioconductor & Similitud semántica de Wang empleada en \texttt{simplify} \\
+		org.Hs.eg.db~\cite{Carlson2025a} & 3.22.0 & Bioconductor & Anotaciones GO de los genes humanos \\
+		GO.db~\cite{Carlson2025b} & 3.22.0 & Bioconductor & Estructura y descripción de los términos GO \\
+		AnnotationDbi~\cite{Pags2025} & 1.72.0 & Bioconductor & Acceso a las bases de datos de anotación \\
+		enrichplot~\cite{Yu2026} & 1.30.5 & Bioconductor & Diagramas de puntos y de barras del ORA \\
+		ggplot2~\cite{Wickham2016} & 4.0.4 & CRAN & Generación de figuras \\
+		\hline
+	\end{tabular}
+	\caption{Paquetes de R utilizados en el análisis, con su versión, su origen y su función en el flujo de trabajo.}
+	\label{tab:paquetes}
+\end{table}

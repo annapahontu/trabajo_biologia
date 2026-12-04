@@ -13,3 +13,28 @@ Asimismo, con base en las mencionadas anotaciones directas se resumieron, para c
 
 \subsection{\textbf{Construcción de las redes y sensibilidad al umbral}}
 A través de STRING versión 12.5, se obtuvieron las asociaciones entre las proteínas codificadas por los genes semilla para \textit{Homo sapiens} (identificador taxonómico 9606), mediante el paquete \texttt{STRINGdb}~\cite{Szklarczyk2025}. Se utilizaron las asociaciones funcionales de STRING, que abarcan interacciones físicas y relaciones funcionales indirectas. Los símbolos génicos se mapearon a identificadores de STRING y se 
+
+
+\subsection{Distancias entre grupos e incorporación de genes puente}
+
+Muchas semillas quedaron aisladas o en comunidades de menos de tres genes, por lo que no podían caracterizarse mediante el ORA por comunidades. Sin embargo, se partió de la hipótesis del módulo de enfermedad, según la cual las proteínas asociadas a un mismo fenotipo se sitúan en una misma vecindad del interactoma, cuya incompletitud podía ocultar parte de sus conexiones~\cite{Menche2015}. Por ello, se estudió la proximidad entre grupos de semillas en la red humana completa y se probó a incorporar unos pocos intermediarios, en la línea de los métodos de expansión de módulos~\cite{Ghiassian2015}.
+
+La red completa de STRING 12.5 se obtuvo mediante \texttt{STRINGdb} y se filtró al mismo umbral que la red analizada, retirando las proteínas sin asociaciones. Cada comunidad de Louvain se trató como un grupo, al igual que cada semilla presente en la red completa que no formaba parte de la red de semillas. La distancia entre dos grupos $A$ y $B$ se definió como la menor longitud, en número de aristas, de un camino entre una semilla de cada uno,
+\begin{equation}
+d(A,B)=\min_{a \in A,\; b \in B} d(a,b),
+\end{equation}
+y se calculó con la función \texttt{distances} de \texttt{igraph}~\cite{Csardi2006}. Una distancia $k$ correspondía, por tanto, a $k-1$ proteínas intermediarias.
+
+Para las parejas de grupos separadas por dos o tres aristas, se recuperó un camino mínimo con \texttt{shortest\_\allowbreak paths} y se registraron sus intermediarios junto con el grado de cada uno en la red completa. Si varias parejas de semillas alcanzaban la distancia mínima, se tomó la primera identificada, de modo que no se enumeraron los caminos alternativos. Estos caminos se guardaron en \texttt{caminos\_\allowbreak cortos.tsv}.
+
+Los genes puente se eligieron entre los intermediarios de los caminos de longitud dos, en los que un único gen bastaba para unir dos grupos. Se descartaron los candidatos con grado superior a 150, porque una proteína tan conectada podía enlazar casi cualquier pareja de grupos sin que ello indicara una relación funcional. El resto se ordenó por el número de grupos distintos que conectaba y, en caso de empate, por su menor grado, y se probaron ampliaciones con los 3, 5 y 10 primeros.
+
+Cada red ampliada se formó con las semillas, los puentes seleccionados y las asociaciones de STRING entre ellos, y sobre ella se repitió la detección de comunidades con Louvain. Las redes ampliadas se compararon con la original en conectividad, número de comunidades y modularidad, y la reorganización de las semillas se midió mediante la NMI~\cite{Danon2005}. Además, se repitió el ORA de procesos biológicos por comunidad tras retirar los genes puente de las comunidades y del universo de referencia, ya que, al haberse elegido por conectar grupos, sus anotaciones podían crear funciones compartidas de forma artificial. 
+
+\subsection{Herramientas y reproducibilidad}
+
+El análisis se implementó en R 4.5.2~\cite{RCoreTeam2025} con paquetes de Bioconductor 3.22~\cite{Huber2015}, en un script por etapa que recibía sus parámetros como argumentos mediante \texttt{optparse}. Para la API de HPO se usaron \texttt{httr} 1.4.9 y \texttt{jsonlite} 2.0.0, y el resto del análisis se apoyó en \texttt{STRINGdb} 2.22.0, \texttt{igraph} 2.3.4 y \texttt{clusterProfiler} 4.18.4, junto con \texttt{org.Hs.eg.db} 3.22.0 y \texttt{enrichplot} 1.30.5. La Tabla~\ref{tab:paquetes} del Anexo recoge todos los paquetes con su versión.
+
+El flujo de trabajo se automatizó mediante dos scripts de Bash. El primero, \texttt{setup.sh}, instaló las dependencias en la carpeta local \texttt{software/\allowbreak deps\_R} sin necesidad de permisos de administrador. Después, \texttt{launch.sh} ejecutó las etapas en orden, guardó un registro de cada paso y escribió las descargas, tablas y figuras únicamente en la carpeta \texttt{results}.
+
+Se fijaron la versión \texttt{v2026-09-01} de los archivos de HPO, la versión 12.5 de STRING y la semilla 123 en los procedimientos aleatorios. Al final de cada ejecución, \texttt{sessionInfo()} registró las versiones de R y de los paquetes cargados. El código está disponible en \texttt{https://github.com/\allowbreak annapahontu/\allowbreak trabajo\_biologia}.
