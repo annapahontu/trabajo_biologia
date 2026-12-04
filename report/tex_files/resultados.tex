@@ -1,7 +1,7 @@
 
 \section{Resultados}
 
-\subsection{\textbf{Red de String}}
+\subsection{\textbf{Red de STRING}}
 
 Para establecer la red concreta de genes con la que trabajar se realizó un estudio explorativo de distintas redes del fenotipo HPO usando umbrales diferentes de la base de datos STRING. El HPO cuenta con 46 genes, de los cuales el umbral decidirá cuántos tienen interacciones significativas con otros. De las distintas redes se obtuvo por una serie de métricas que se resumen en la tabla~\ref{tab:tabla_umbrales} y en la figura~\ref{fig:comparativa_umbrales}. 
 
@@ -29,7 +29,7 @@ Se observa cómo a medida que aumenta el umbral se reduce el número de interacc
 \end{figure}
 
 
-Adicionalmente, se seleccionó el umbral 400 como línea de control para comparar los resultados con la red de umbral 600 y poder observar las diferencias consecuentes del aumento de umbral. Con ellos se procedió a dibujar las redes de interacciones proteína-proteína (PPI) usando igraph para tener un primer esquema visual de ellos (figura~\ref{fig:redes_string}.
+Adicionalmente, se seleccionó el umbral 400 como línea de control para comparar los resultados con la red de umbral 600 y poder observar las diferencias consecuentes del aumento de umbral. Con ellos se procedió a dibujar las redes de interacciones proteína-proteína (PPI) usando igraph para tener un primer esquema visual de ellos (figura~\ref{fig:redes_string}).
 
 \begin{figure}[ht] 
 	\centering 
@@ -47,7 +47,7 @@ Adicionalmente, se seleccionó el umbral 400 como línea de control para compara
 	\label{fig:redes_string} 
 \end{figure}
 
-Se analizó un análisis de la topología de la red seleccionada. En la tabla~\ref{tab:centralidades} se listan los nodos con grado mayor que 1 con la intención de encontrar centralidades. En la tabla~\ref{tab:modelos_nulos} se analizan modelos nulos para averiguar si la red presenta un nivel de agrupamiento significativamente superior al esperado por azar. Efectivamente, se observa una mejora considerable en transitividad y distancia media y no tanto en modularidad.
+Se analizó la topología de la red seleccionada. En la tabla~\ref{tab:centralidades} se listan los nodos con grado mayor que 1 con la intención de encontrar centralidades. En la tabla~\ref{tab:modelos_nulos} se analizan modelos nulos para averiguar si la red presenta un nivel de agrupamiento significativamente superior al esperado por azar. Efectivamente, se observa una mejora considerable en transitividad y distancia media y no tanto en modularidad.
 
 \begin{table}[ht] 
 	\centering  
@@ -96,13 +96,11 @@ Se analizó un análisis de la topología de la red seleccionada. En la tabla~\r
 
 \subsection{\textbf{Agrupamiento por clusters y comunidad de enlaces}}
 
-Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distintos algoritmos de clustering para detectar grupos funcionales de genes. Entre ellos, algunos requirieron de parámetros: la resolución de Louvain y Leiden se estableción en 1 y el número de repeticiones para Louvain en 100. Algunas características de cada método se resumen en la tabla~\ref{tab:tabla_clustering}. La modularidad, que mide cuán conectados están los nodos dentro de su propio cluster frente a cuán conectados están con los demás clusters, se usó como métrica de calidad. Tres métodos coincidieron con la máxima modularidad obtenida: edge beteweenness, Louvain y Leiden. De ellos, se estableció el método Louvain como estándar para el análisis y se produjeron las gráficas de la figura~\ref{fig:clusters}.
+Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distintos algoritmos de clustering para detectar grupos funcionales de genes. Entre ellos, algunos requirieron de parámetros: la resolución de Louvain y Leiden se estableció en 1 y el número de repeticiones para Louvain en 100. Algunas características de cada método se resumen en la tabla~\ref{tab:tabla_clustering}. La modularidad, que mide cuán conectados están los nodos dentro de su propio cluster frente a cuán conectados están con los demás clusters, se usó como métrica de calidad. Dos métodos coincidieron con la máxima modularidad obtenida, Louvain y Leiden, y de ellos se estableció el método Louvain como estándar para el análisis y se produjeron las gráficas de la figura~\ref{fig:clusters}.
 
 
 \begin{table}[ht] 
 	\centering 
-	\caption{Comparación de los algoritmos de detección de comunidades aplicados a la red.} 
-	\label{tab:comparacion_clustering}
 	 \begin{tabular}{lccc} 
 		\hline 
 		\textbf{Método} & \textbf{Nº de clusters} & \textbf{Cluster mayor} & \textbf{Modularidad} \\ 
@@ -157,7 +155,7 @@ Luego, se realizó un análisis de comunidades de enlace con la intención de id
 
 \subsection{\textbf{Enriquecimiento funcional}}
 
-El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura~\ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Onthology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula. Los resultados más relevantes se resumen en las tablas~\ref{tab:ora_global_BP}) y~\ref{tab:ora_cc}). Se observan varios grupos funcionales relacionados al cilio y a la zona de transición ciliar.
+El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes del fenotipo HPO, especificando que el número de genes mínimos de un cluster para hacerle el análisis debe ser de 3. Este mínimo aumenta el número de clusters que analizar, pues en la figura~\ref{fig:clusters} se observan sólo dos grupos de más de tres nodos. Además, se realizó el ORA con dos ontologías de Gene Ontology: Biological Process y Cellular Component. La primera da información sobre el proceso biológico donde actúa el gen y la segunda sobre la localización dentro de la célula. Los resultados más relevantes se resumen en las tablas~\ref{tab:ora_global_BP} y~\ref{tab:ora_cc}. Se observan varios grupos funcionales relacionados al cilio y a la zona de transición ciliar.
 
 \begin{table}[ht] 
 	\centering 
@@ -213,16 +211,16 @@ A continuación se procedió a realizar el análisis de enriquecimiento funciona
 
 \subsection{\textbf{Ampliación de la red con genes puente}}
 
-Puesto que la mayoría de grupos de la red PPI (figura~\ref{fig:redes_string}) y de los clústers resultantes (figura~\ref{fig:clusters}) constan de dos o tres genes , se propuso ampliar la red usando genes que no perteneciesen al HPO estudiado. Para ello, primero se calculó la distancia de dichos grupos entre ellos y entre los genes del HPO que no entraron en la red PPI, obteniendo la figura~\ref{fig:distancia_grupos}. En ella se observa que la distancia entre dos elementos se encuentra en el rango de 2 a 4 aristas intermedias, es decir, de 1 a 3 genes de distancia.
+Puesto que la mayoría de grupos de la red PPI (figura~\ref{fig:redes_string}) y de los clústers resultantes (figura~\ref{fig:clusters}) constan de dos o tres genes , se propuso ampliar la red usando genes que no perteneciesen al HPO estudiado. Para ello, primero se calculó la distancia de dichos grupos entre ellos y entre los genes del HPO que no entraron en la red PPI, obteniendo la figura~\ref{fig:distancia_grupos}. En ella se observa que la distancia entre dos elementos se encuentra en el rango de 2 a 4 aristas, es decir, de 1 a 3 genes intermedios.
 
 \begin{figure}[h!]
 	\includegraphics[width=1\textwidth]{figures/distancias_grupos.pdf}
-	\caption{Distancia entre clústers y genes del HPO fuera de la red PPI medida en número de genes intermedios en el camino más corto.}
+	\caption{Distancia entre clústers y genes del HPO fuera de la red PPI medida en número de aristas del camino más corto.}
 	\label{fig:distancia_grupos}
 \end{figure}
 
 
-Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura~\ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes. Los genes puentes encontrados para esta red son: \textit{TFAP2C}, \textit{INVS}, \textit{CPLANE1}, \textit{PIGB}, \textit{LEMD3}, \textit{WNT2B}, \textit{WNT16}, \textit{WNT3}, \textit{PLOD1} Y \textit{RXRA}.
+Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo de los grafos obtenidos usando 0, 3, 5 y 10 genes puentes. En la figura~\ref{fig:comparacion_puentes} se observa que la red de mayor modularidad es la de 10 puentes. Los genes puentes encontrados para esta red son: \textit{TFAP2C}, \textit{INVS}, \textit{CPLANE1}, \textit{PIGB}, \textit{LEMD3}, \textit{WNT2B}, \textit{WNT16}, \textit{WNT3}, \textit{PLOD1} y \textit{RXRA}.
 
 
 \begin{figure}[h!]
@@ -244,7 +242,7 @@ El análisis de enriquecimiento funcional se realizó sobre los clústers obteni
 
 \begin{table}[h!]
 	\begin{tabular}{cccc}
-		Clúster  & Nº genes   & Estado ORA & Bº de términos\\ 
+		Clúster  & Nº genes   & Estado ORA & Nº de términos\\ 
 		\hline
 		1 & 18 & Con términos significativos & 16 \\
 		2 & 8 & Sin términos significativos & 0\\
