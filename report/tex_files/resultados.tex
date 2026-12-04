@@ -8,6 +8,8 @@ Para establecer la red concreta de genes con la que trabajar se realizó un estu
 Se observa cómo a medida que aumenta el umbral se reduce el número de interacciones y genes con interacciones. Con el objetivo de tener más grupos para el enriquecimiento funcional, se seleccionó el umbral 600 para continuar el análisis computacional, ya que es la red de mayor umbral que tiene 7 componentes, el número máximo de componentes observados de todas las redes.
 
 \begin{table}[H]
+	\caption{Resumen de métricas de los grafos obtenidos de STRING con distintos umbrales}
+	\label{tab:tabla_umbrales}
 	\begin{tabular}{ccccc}
 		Umbral  & Genes sin interacciones   & Interacciones & Componentes & Tamaño componente mayor\\ 
 		\hline
@@ -18,8 +20,6 @@ Se observa cómo a medida que aumenta el umbral se reduce el número de interacc
 		800 & 21 & 83 & 6 & 15\\
 		\hline
 	\end{tabular}
-	\caption{Resumen de métricas de los grafos obtenidos de STRING con distintos umbrales}
-	\label{tab:tabla_umbrales}
 \end{table}
 
 \begin{figure}[h!]
@@ -33,6 +33,8 @@ Adicionalmente, se seleccionó el umbral 400 como línea de control para compara
 
 \begin{figure}[h!] 
 	\centering 
+	\caption{Redes de interacción proteína-proteína obtenidas con distintos umbrales de STRING.} 
+	\label{fig:redes_string} 
 	\begin{minipage}{0.45\textwidth} 
 		\centering 
 		\includegraphics[width=\linewidth]{figures/red_umbral_400.pdf} 
@@ -43,8 +45,6 @@ Adicionalmente, se seleccionó el umbral 400 como línea de control para compara
 		\centering \includegraphics[width=\linewidth]{figures/red_umbral_600.pdf} 
 		\small (b) Umbral 600 
 	\end{minipage} 
-	\caption{Redes de interacción proteína-proteína obtenidas con distintos umbrales de STRING.} 
-	\label{fig:redes_string} 
 \end{figure}
 
 Se analizó la topología de la red seleccionada. En la tabla~\ref{tab:centralidades} se listan los nodos con grado mayor que 1 con la intención de encontrar centralidades. En la tabla~\ref{tab:modelos_nulos} se analizan modelos nulos para averiguar si la red presenta un nivel de agrupamiento significativamente superior al esperado por azar. Efectivamente, se observa una mejora considerable en transitividad y distancia media y no tanto en modularidad.
@@ -52,6 +52,8 @@ Se analizó la topología de la red seleccionada. En la tabla~\ref{tab:centralid
 \begin{table}[H] 
 	\centering  
 	\small 
+	\caption{Genes con grado superior a 1 y sus métricas de centralidad.}
+	\label{tab:centralidades} 
 	\begin{tabular}{lcccc} 
 		\textbf{Gen} & \textbf{Grado} & \textbf{Betweenness} & \textbf{Centralidad armónica} & \textbf{Closeness} \\ 
 		\hline
@@ -76,12 +78,12 @@ Se analizó la topología de la red seleccionada. En la tabla~\ref{tab:centralid
 		SOX17 & 2 & 1.00 & 2.0 & NA \\ 
 		\hline 
 	\end{tabular} 
-	\caption{Genes con grado superior a 1 y sus métricas de centralidad.}
-	\label{tab:centralidades} 
 \end{table} 
 
 \begin{table}[H] 
 	\centering 
+	\caption{Comparación de las métricas de la red observada frente a modelos nulos GNM y rewire.} 
+	\label{tab:modelos_nulos}
 	\begin{tabular}{lccc} 
 		\textbf{Métrica} & \textbf{Observado} & \textbf{$p_{GNM}$} & \textbf{$p_{rewire}$} \\ 
 		\hline 
@@ -90,8 +92,6 @@ Se analizó la topología de la red seleccionada. En la tabla~\ref{tab:centralid
 		Modularidad & 0.1646 & 1.000 & 0.001 \\ 
 		\hline 
 	\end{tabular} 
-	\caption{Comparación de las métricas de la red observada frente a modelos nulos GNM y rewire.} 
-	\label{tab:modelos_nulos}
 \end{table}
 
 \subsection{\textbf{Agrupamiento por clusters y comunidad de enlaces}}
@@ -120,6 +120,8 @@ Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distin
 
 \begin{figure}[p] 
 	\centering 
+	\caption{Redes resultantes tras ejecutar el algoritmo de clustering sobre las redes PPI del HPO Ureteral duplication.} 
+	\label{fig:clusters} 
 	\begin{minipage}{0.8\textwidth} 
 		\centering 
 		\includegraphics[width=\linewidth]{figures/red_clusters_600.pdf} 
@@ -130,8 +132,6 @@ Se realizaron dos procesos de agrupamiento. En primer lugar, se aplicaron distin
 		\centering \includegraphics[width=\linewidth]{figures/red_clusters_400.pdf} 
 		\small (b) Umbral 400 
 	\end{minipage} 
-	\caption{Redes resultantes tras ejecutar el algoritmo de clustering sobre las redes PPI del HPO Ureteral duplication.} 
-	\label{fig:clusters} 
 \end{figure}
 
 
@@ -139,6 +139,8 @@ Luego, se realizó un análisis de comunidades de enlace con la intención de id
 
 \begin{figure}[p] 
 	\centering 
+	\caption{Comunidades enlaces obtenidas de las redes PPI con distintos umbrales de STRING del HPO Ureteral duplication.} 
+	\label{fig:comunidades_enlaces} 
 	\begin{minipage}{0.8\textwidth} 
 		\centering 
 		\includegraphics[width=\linewidth]{figures/red_comunidades_enlaces_600.pdf} 
@@ -149,8 +151,6 @@ Luego, se realizó un análisis de comunidades de enlace con la intención de id
 		\centering \includegraphics[width=\linewidth]{figures/red_comunidades_enlaces_400.pdf} 
 		\small (b) Umbral 400 
 	\end{minipage} 
-	\caption{Comunidades enlaces obtenidas de las redes PPI con distintos umbrales de STRING del HPO Ureteral duplication.} 
-	\label{fig:comunidades_enlaces} 
 \end{figure}
 
 \subsection{\textbf{Enriquecimiento funcional}}
@@ -159,7 +159,8 @@ El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes de
 
 \begin{table}[H] 
 	\centering 
- 
+	\caption{Términos GO Biological Process más representativos obtenidos en el ORA global.} 
+	\label{tab:ora_global_BP}
 	\begin{tabular}{p{4cm}cccc}  
 		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
 		\hline 
@@ -167,18 +168,18 @@ El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes de
 		cilium assembly & 18/46 & 221/5157 & 9.13 & $3.32 \times 10^{-11}$ \\ 
 		cilium organization & 18/46 & 233/5157 & 8.66 & $6.28 \times 10^{-11}$ \\ 
 		smoothened signaling pathway & 9/46 & 68/5157 & 14.84 & $6.41 \times 10^{-7}$ \\
-		Wnt signaling pathway & 10/46 & 191/5157 & 5.87 & $3.81 \times 10^{-4}$ \\ 
-		organelle assembly & 18/46 & 461/5157 & 4.38 & $2.18 \times 10^{-6}$ \\ 
+		organelle assembly & 18/46 & 461/5157 & 4.38 & $2.18 \times 10^{-6}$ \\
+		Wnt signaling pathway & 10/46 & 191/5157 & 5.87 & $3.81 \times 10^{-4}$ \\  
 		photoreceptor cell development & 4/46 & 23/5157 & 19.50 & $3.09 \times 10^{-3}$ \\ 
 		\hline 
 	\end{tabular} 
-	\caption{Términos GO Biological Process más representativos obtenidos en el ORA global.} 
-	\label{tab:ora_global_BP}
 \end{table}
 
 
 \begin{table}[H] 
 	\centering 
+	\caption{Términos GO Cellular Component más representativos obtenidos en el ORA global.} 
+	\label{tab:ora_cc} 
 	\begin{tabular}{p{4cm}cccc} 
 		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
 		\hline 
@@ -191,15 +192,15 @@ El enriquecimiento funcional se realizó inicialmente al conjunto de 46 genes de
 		nuclear speck & 5/46 & 118/5201 & 4.79 & $3.93 \times 10^{-2}$ \\ 
 		\hline 
 	\end{tabular} 
-	\caption{Términos GO Cellular Component más representativos obtenidos en el ORA global.} 
-	\label{tab:ora_cc} 
 \end{table}
 
 A continuación se procedió a realizar el análisis de enriquecimiento funcional sobre los distintos clústers identificados en la red PPI. De los cuatro grupos de más de dos nodos, sólo en uno se encontraron términos significativos y se pudo realizar el análisis (tabla~\ref{tab:ora_cluster}). Se observa que todos los términos tienen un GeneRatio de 1, indicando una gran homogeneidad funcional.
 
 
 \begin{table}[H] 
-	\centering 
+	\centering
+	\caption{Términos GO Biological Process significativamente enriquecidos en el módulo identificado mediante clustering.} 
+	\label{tab:ora_cluster}
 	\begin{tabular}{p{4cm}cccc} 
 		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
 		\hline 
@@ -207,9 +208,7 @@ A continuación se procedió a realizar el análisis de enriquecimiento funciona
 		cilium assembly & 11/11 & 17/31 & 1.82 & $8.77 \times 10^{-4}$ \\ 
 		intracellular protein localization & 11/11 & 19/31 & 1.63 & $3.30 \times 10^{-3}$ \\ 
 		\hline 
-	\end{tabular} 
-	\caption{Términos GO Biological Process significativamente enriquecidos en el módulo identificado mediante clustering.} 
-	\label{tab:ora_cluster} 
+	\end{tabular}  
 \end{table}
 
 \subsection{\textbf{Ampliación de la red con genes puente}}
@@ -244,6 +243,8 @@ Para decidir cuántos genes puentes utilizar, se realizó un estudio explorativo
 El análisis de enriquecimiento funcional se realizó sobre los clústers obtenidos usando los genes puentes pero sin tener dichos genes puente en cuenta. Se consiguió identificar términos significativos en dos clústers, a diferencia del ORA realizado previo a la ampliación de la red (tabla~\ref{tab:ORA_puentes_resumen}).
 
 \begin{table}[H]
+	\caption{Resumen del ORA realizado a los clústers de la red PPI ampliada con 10 genes puente.}
+	\label{tab:ORA_puentes_resumen}
 	\begin{tabular}{cccc}
 		Clúster  & Nº genes   & Estado ORA & Nº de términos\\ 
 		\hline
@@ -254,14 +255,14 @@ El análisis de enriquecimiento funcional se realizó sobre los clústers obteni
 		5 & 2 & Menos de 3 genes & No realizado\\
 		\hline
 	\end{tabular}
-	\caption{Resumen del ORA realizado a los clústers de la red PPI ampliada con 10 genes puente.}
-	\label{tab:ORA_puentes_resumen}
 \end{table}
 
 En el primer clúster (tabla~\ref{tab:ora_puentes_cluster_1}) se observan términos muy similares a los del clúster analizado antes de ampliar la red (tabla~\ref{tab:ora_cluster}), pero con un mayor número de genes. En la tabla~\ref{tab:ora_puentes_cluster_2} se resumen los resultados del tercer cluster, formado por los genes GATA6, KCTD1, NODAL y SOX17, que fueron unidos por el gen puente TFAP2C.
 
 \begin{table}[H] 
 	\centering 
+	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster principal de la red ampliada con genes puente.} 
+	\label{tab:ora_puentes_cluster_1}
 	\begin{tabular}{p{4cm}cccc} 
 		\textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ 
 		\hline 
@@ -270,12 +271,12 @@ En el primer clúster (tabla~\ref{tab:ora_puentes_cluster_1}) se observan térmi
 		intracellular protein localization & 16/18 & 21/38 & 1.61 & $4.63 \times 10^{-4}$ \\ 
 		\hline 
 	\end{tabular} 
-	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster principal de la red ampliada con genes puente.} 
-	\label{tab:ora_puentes_cluster_1}
 \end{table}
 
 \begin{table}[H] 
-	\centering  
+	\centering 
+	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster formado por GATA6, KCTD1, NODAL y SOX17.} 
+	\label{tab:ora_puentes_cluster_2}  
 	\begin{tabular}{p{4cm}cccc} \hline \textbf{Description} & \textbf{GeneRatio} & \textbf{BgRatio} & \textbf{Fold Enrichment} & \textbf{p.adjust} \\ \hline 
 		regulation of biosynthetic process & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
 		regulation of gene expression & 4/4 & 10/38 & 3.80 & $2.32 \times 10^{-2}$ \\ 
@@ -285,8 +286,6 @@ En el primer clúster (tabla~\ref{tab:ora_puentes_cluster_1}) se observan térmi
 		macromolecule biosynthetic process & 4/4 & 13/38 & 2.92 & $3.96 \times 10^{-2}$ \\ 
 		\hline 
 	\end{tabular} 
-	\caption{Términos GO Biological Process significativamente enriquecidos en el cluster formado por GATA6, KCTD1, NODAL y SOX17.} 
-	\label{tab:ora_puentes_cluster_2} 
 \end{table}
 
 
