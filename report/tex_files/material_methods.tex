@@ -1,6 +1,31 @@
+\clearpage
 \section{Materiales y métodos}
 
 En el desarrollo de este estudio se siguió un flujo de trabajo exploratorio, que consistió en la comparación de redes con distintos umbrales de confianza. A partir de las diferentes redes obtenidas, se seleccionó un umbral principal para estudiar en detalle las propiedades topológicas de la red principal, detectar comunidades y realizar el análisis de enriquecimiento funcional. Finalmente, se evaluó el efecto de incorporar genes intermediarios sobre la conectividad y la organización de la red.
+
+
+
+\par\medskip
+\noindent\begin{minipage}{\linewidth}
+	La Figura~\ref{fig:flujo_trabajo} resume las etapas del análisis.
+	\par\medskip
+	
+	\centering
+	\includegraphics[
+	width=0.95\linewidth,
+	height=0.55\textheight,
+	keepaspectratio
+	]{figures/flujo_trabajo.pdf}
+	\par\smallskip
+	
+	\captionof{figure}{Flujo de trabajo del estudio: obtención
+		de datos, exploración de umbrales de confianza,
+		caracterización de las redes e incorporación de genes
+		puente. Los números identifican los scripts
+		correspondientes a cada etapa.}
+	\label{fig:flujo_trabajo}
+\end{minipage}
+\par\medskip
 
 \subsection{\textbf{Obtención de genes y anotaciones de HPO}}
 En primer lugar, se obtuvieron los genes y las enfermedades asociados al fenotipo HP:0000073 mediante la API de HPO ~\cite{Gargano2024} , consultada el 9 de noviembre de 2026. Se conservaron los símbolos de genes e identificadores de NCBI Gene, se eliminaron las entradas duplicadas y se ordenaron los genes por su símbolo. El conjunto resultante se utilizó como lista de genes semilla para posteriormente construir las redes de asociaciones entre proteínas de STRING.
@@ -9,20 +34,21 @@ A continuación, se descargó el archivo de asociaciones de genes y fenotipos \t
 
 Posteriormente, se seleccionaron las asociaciones cuyo identificador HPO coincidía exactamente con HP:0000073, obteniendo de esta manera las anotaciones directas al fenotipo de estudio. Los genes de estas anotaciones se compararon con los recuperados mediante la API, dado que esta última contempla también genes asociados a los términos descendientes, es decir, fenotipos más específicos incluidos bajo el término estudiado en la jerarquía de HPO, por tanto podían no coincidir ambos conjuntos. Esta comparación permitió identificar genes exclusivos de cada fuente, manteniéndose como lista semilla la recuperada mediante la API.
 
-Asimismo, con base en las mencionadas anotaciones directas se resumieron, para cada gen, el número de enfermedades asociadas y la categoría de frecuencia más alta de aparición del fenotipo entre dichas enfermedades. Se conservaron las categorías de frecuencia proporcionadas por HPO. Las frecuencias expresadas como fracciones con un denominados inferior a cinco pacientes se clasificaron como \textit{pocos casos}. Las restantes fracciones se convirtieron en porcentajes y se clasificaron como obligatoria (100\%), muy frecuente(desde el 30\% hasta menos del 80\%), ocasional(desde el 5\% hasta menos del 30\%) o muy rara(menos del 5\%). Se distinguieron los registros sin información de frecuencia de los genes sin anotación directa.
+Asimismo, con base en las mencionadas anotaciones directas se resumieron, para cada gen, el número de enfermedades asociadas y la categoría de frecuencia más alta de aparición del fenotipo entre dichas enfermedades. Se conservaron las categorías de frecuencia proporcionadas por HPO. Las frecuencias expresadas como fracciones con un denominador inferior a cinco pacientes se clasificaron como \textit{pocos casos}. Las restantes fracciones se convirtieron en porcentajes y se clasificaron como obligatoria (100\%), muy frecuente (desde el 80\% hasta menos del 100\%), frecuente (desde el 30\% hasta menos del 80\%), ocasional (desde el 5\% hasta menos del 30\%) o muy rara (menos del 5\%). Se distinguieron los registros sin información de frecuencia de los genes sin anotación directa.
 
 \subsection{\textbf{Construcción de las redes y sensibilidad al umbral}}
+
 A través de STRING versión 12.5, se obtuvieron las asociaciones entre las proteínas codificadas por los genes semilla para \textit{Homo sapiens} (identificador taxonómico 9606), mediante el paquete \texttt{STRINGdb}~\cite{Szklarczyk2025}. Se utilizaron las asociaciones funcionales de STRINGdb, que abarcan tanto interacciones físicas como relaciones funcionales indirectas. Los símbolos génicos se mapearon a identificadores de STRING y se conservaron las asociaciones entre las proteínas del conjunto semilla.
 
-Se incluyó cada asociación en base a su puntuación combinada de confianza, \texttt{combined\_score}, expresada en un rango de 0 a 100. Esta puntuación conserva las evidencias disponibles para una asociación, con lo cual un umbral más alto exige mayor confianza para ser incorporado a la red. Así pues, se exploraron umbrales 400, 500, 600, 700 y 800, conservando en cada caso las asociaciones con una puntuación igual o superior al valor definido.
+Se incluyó cada asociación en base a su puntuación combinada de confianza, \texttt{combined\_score}, expresada en un rango de 0 a 1000. Esta puntuación combina las evidencias disponibles para una asociación, con lo cual un umbral más alto exige mayor confianza para ser incorporado a la red. Así pues, se exploraron umbrales 400, 500, 600, 700 y 800, conservando en cada caso las asociaciones con una puntuación igual o superior al valor definido.
 
-Las redes obtenidas para cada umbral se representaron mediante grafos no dirigidos, cuyos nodos correspondieron a proteínas identificadas por su símbolo y el gen que las codifica. Para este análisis se utilizaron grafos simples y no ponderados, ya que la puntuación de STRING se utilizó para filtrar las asociaciones, y los cálculos posteriores consideraron la presencia o ausencia de cada arista. Por otra parte, se registraron los genes que no fue posible mapear a STRING, ademas de los que, aún con identificador, no presentaron asociaciones con otras proteínas semilla al umbral considerado. Estos últimos se conservaron en la lista original, aunque no formaron parte del grafo construido a partir de las aritstas.
+Las redes obtenidas para cada umbral se representaron mediante grafos no dirigidos, cuyos nodos correspondieron a proteínas identificadas por el símbolo del gen que las codifica. Para este análisis se utilizaron grafos simples y no ponderados, ya que la puntuación de STRING se utilizó para filtrar las asociaciones, y los cálculos posteriores consideraron la presencia o ausencia de cada arista. Por otra parte, se registraron los genes que no fue posible mapear a STRING, además de los que, aun con identificador, no presentaron asociaciones con otras proteínas semilla al umbral considerado. Estos últimos se conservaron en la lista original, aunque no formaron parte del grafo construido a partir de las aristas.
 
 La sensibilidad al umbral de confianza se evaluó comparando la cobertura de genes, el número de aristas, la fragmentación de la red y la organización de sus comunidades. Se llevó a cabo una selección exploratoria de la red principal atendiendo al equilibrio entre la conservación de genes semilla, el aumento de la exigencia de confianza y la obtención de particiones estables. Asimismo, se mantuvo una red de menor exigencia como referencia para determinar los cambios derivados del filtrado. Tanto la elección concreta como las observaciones que la justificaron quedan descritas en los resultados.
 
 \subsection{\textbf{Caracterización topológica y evaluación de la conectividad}}
 
-Para la caracterización de la red se utilizó el paquete de \texttt{igraph}~\cite{Csardi2006}. Se calculó, para cada umbral, el número de nodos y aristas, la densidad, el grado medio, el número de componentes conexas y el tamaño, y la proporción de nodos de la componente mayor. Además, se obtuvieron el diámetro, la distancia media, la transitividad global, el promedio de transitividad local y la asortatividad por grado. Estas medidas permitieron describir la conectividad, la formación de agrupaciones locales y la tendencia de los nodos a asociarse con otros de grado similar. En las redes desconectadas, las medidas de distancia se calcularon sobre los pares de nodos alcanzables.
+Para la caracterización de la red se utilizó el paquete \texttt{igraph}~\cite{Csardi2006}. Se calculó, para cada umbral, el número de nodos y aristas, la densidad, el grado medio, el número de componentes conexas y el tamaño y la proporción de nodos de la componente mayor. Además, se obtuvieron el diámetro, la distancia media, la transitividad global, el promedio de transitividad local y la asortatividad por grado.  s medidas permitieron describir la conectividad, la formación de agrupaciones locales y la tendencia de los nodos a asociarse con otros de grado similar. En las redes desconectadas, las medidas de distancia se calcularon sobre los pares de nodos alcanzables.
 
 En las redes seleccionadas para el análisis detallado se calcularon, adicionalmente, el grado, la centralidad de intermediación (\textit{betweenness}) y la centralidad armónica de cada nodo. El grado se utilizó para identificar proteínas con numerosas asociaciones, mientras que la intermediación permitió evaluar su participación en los caminos mínimos de la red. La centralidad de cercanía (\textit{closeness}) se calculó únicamente en la componente conexa mayor. Asimismo, se representó la distribución de grados y se realizó un ajuste exploratorio a una ley de potencia.
 
@@ -49,7 +75,40 @@ Para examinar la sensibilidad de Louvain a su componente aleatorio, se realizaro
 
 \subsubsection{Comunidades de enlaces}
 
-Como estudio complementario, se aplicó el método de comunidades de enlaces de Ahn y colaboradores4~\cite{Ahn2010}. Este enfoque permite agrupar las aristas y asegura que un mismo nodo pueda participar en varias comunidades a través de sus distintas asociaciones. Se calculó, para las parejas de aristas que compartían un nodo, la similitud de Jaccard entre los vecindarios inclusivos de sus extremos no compartidos. Cada vecindario inclusivo se definió como el conjunto formado por el propio nodo y todos sus vecinos. A las aristas sin un nodo común se les asignó una similitud de cero.
+Como estudio complementario, se aplicó el método de comunidades de enlaces de Ahn y colaboradores~\cite{Ahn2010}. Este enfoque permite agrupar las aristas y asegura que un mismo nodo pueda participar en varias comunidades a través de sus distintas asociaciones. Se calculó, para las parejas de aristas que compartían un nodo, la similitud de Jaccard entre los vecindarios inclusivos de sus extremos no compartidos. Cada vecindario inclusivo se definió como el conjunto formado por el propio nodo y todos sus vecinos. A las aristas sin un nodo común se les asignó una similitud de cero.
 
 Se realizó un agrupamiento jerárquico con enlace simple a partir de la distancia $1-S$, donde $S$ fue la similitud entre aristas. Este procedimiento generó un dendrograma, una representación en forma de árbol de las fusiones sucesivas entre aristas y grupos de aristas. Para obtener las comunidades, el dendrograma se cortó en la altura que maximizó la densidad de partición, una medida de la densidad interna de las comunidades de enlaces. Los grupos de una sola arista se registraron como aristas sin comunidad retenida. Para cada gen se obtuvo el número de comunidades en las que participaba, se contrastó esta pertenencia con su intermediación y se comparó la composición de las comunidades de enlaces con la partición de Louvain mediante una tabla de contingencia.
 
+\subsection{Análisis de enriquecimiento funcional}
+
+Para caracterizar las funciones representadas en los genes semilla y en las comunidades, se realizó un análisis de sobrerrepresentación (ORA) de términos de Gene Ontology (GO), mediante \texttt{enrichGO} del paquete \texttt{clusterProfiler}~\cite{Yu2012}. Se utilizaron las anotaciones humanas de \texttt{org.Hs.eg.db} y los símbolos génicos como identificadores. El contraste hipergeométrico evaluó si el número de genes asociados a cada término era superior al esperado a partir del universo de referencia, ya obtenido inicialmente de la versión fija de HPO.
+
+Se distinguieron además dos niveles de análisis. En el análisis global se empleó la lista completa de genes semilla y, como universo, los genes con alguna anotación en la versión fija de HPO. Se analizaron las ontologías de proceso biológico (BP) y componente celular (CC). En el análisis por comunidades se estudiaron únicamente los procesos biológicos de los grupos de Louvain con al menos tres genes, utilizando como universo los genes presentes en la red del umbral correspondiente. De esta forma, el análisis global describió las funciones del conjunto asociado al fenotipo, mientras que el análisis por comunidades evaluó su especialización respecto al conjunto de genes de la red. Los universos efectivos quedaron restringidos a los genes reconocidos con anotaciones en la ontología analizada.
+
+Los valores $p$ se ajustaron mediante el procedimiento de Benjamini--Hochberg~\cite{Benjamini1995}, por separado para cada análisis. Se estableció un límite de 0,05 tanto para el valor $p$ como para el valor $p$ ajustado, y se configuró un límite adicional de 0,2 para el valor $q$, aplicado cuando pudo estimarse. Se mantuvieron los límites predeterminados de tamaño de los conjuntos funcionales, de 10 a 500 genes, distintos del mínimo de tres genes exigido a las comunidades.
+
+Para facilitar la interpretación y reducir la redundancia entre términos GO, se aplicó \texttt{simplify}, con similitud semántica de Wang, umbral 0,7 y selección por el menor valor $p$ ajustado. Se conservaron las tablas completas y las simplificadas, junto con los genes que contribuyeron a cada término. Los resultados se representaron mediante diagramas de puntos y de barras, mostrando la proporción de genes anotados, su número y la significación ajustada.
+
+\subsection{Distancias entre grupos e incorporación de genes puente}
+
+Muchas semillas quedaron aisladas o en comunidades de menos de tres genes, por lo que no podían caracterizarse mediante el ORA por comunidades. Sin embargo, se partió de la hipótesis del módulo de enfermedad, según la cual las proteínas asociadas a un mismo fenotipo se sitúan en una misma vecindad del interactoma, cuya incompletitud podía ocultar parte de sus conexiones~\cite{Menche2015}. Por ello, se estudió la proximidad entre grupos de semillas en la red humana completa y se probó a incorporar unos pocos intermediarios, en la línea de los métodos de expansión de módulos~\cite{Ghiassian2015}.
+
+La red completa de STRING 12.5 se obtuvo mediante \texttt{STRINGdb} y se filtró al mismo umbral que la red analizada, retirando las proteínas sin asociaciones. Cada comunidad de Louvain se trató como un grupo, al igual que cada semilla presente en la red completa que no formaba parte de la red de semillas. La distancia entre dos grupos $A$ y $B$ se definió como la menor longitud, en número de aristas, de un camino entre una semilla de cada uno,
+\begin{equation}
+d(A,B)=\min_{a \in A,\; b \in B} d(a,b),
+\end{equation}
+y se calculó con la función \texttt{distances} de \texttt{igraph}~\cite{Csardi2006}. Una distancia $k$ correspondía, por tanto, a $k-1$ proteínas intermediarias.
+
+Para las parejas de grupos separadas por dos o tres aristas, se recuperó un camino mínimo con \texttt{shortest\_\allowbreak paths} y se registraron sus intermediarios junto con el grado de cada uno en la red completa. Si varias parejas de semillas alcanzaban la distancia mínima, se tomó la primera identificada, de modo que no se enumeraron los caminos alternativos. Estos caminos se guardaron en \texttt{caminos\_\allowbreak cortos.tsv}.
+
+Los genes puente se eligieron entre los intermediarios de los caminos de longitud dos, en los que un único gen bastaba para unir dos grupos. Se descartaron los candidatos con grado superior a 150, porque una proteína tan conectada podía enlazar casi cualquier pareja de grupos sin que ello indicara una relación funcional. El resto se ordenó por el número de grupos distintos que conectaba y, en caso de empate, por su menor grado, y se probaron ampliaciones con los 3, 5 y 10 primeros.
+
+Cada red ampliada se formó con las semillas, los puentes seleccionados y las asociaciones de STRING entre ellos, y sobre ella se repitió la detección de comunidades con Louvain. Las redes ampliadas se compararon con la original en conectividad, número de comunidades y modularidad, y la reorganización de las semillas se midió mediante la NMI~\cite{Danon2005}. Además, se repitió el ORA de procesos biológicos por comunidad tras retirar los genes puente de las comunidades y del universo de referencia, ya que, al haberse elegido por conectar grupos, sus anotaciones podían crear funciones compartidas de forma artificial. 
+
+\subsection{Herramientas y reproducibilidad}
+
+El análisis se implementó en R 4.5.2~\cite{RCoreTeam2025} con paquetes de Bioconductor 3.22~\cite{Huber2015}, en un script por etapa que recibía sus parámetros como argumentos mediante \texttt{optparse}. Para la API de HPO se usaron \texttt{httr} 1.4.9 y \texttt{jsonlite} 2.0.0, y el resto del análisis se apoyó en \texttt{STRINGdb} 2.22.0, \texttt{igraph} 2.3.4 y \texttt{clusterProfiler} 4.18.4, junto con \texttt{org.Hs.eg.db} 3.22.0 y \texttt{enrichplot} 1.30.5. La Tabla~\ref{tab:paquetes} del Anexo recoge todos los paquetes con su versión.
+
+El flujo de trabajo se automatizó mediante dos scripts de Bash. El primero, \texttt{setup.sh}, instaló las dependencias en la carpeta local \texttt{software/\allowbreak deps\_R} sin necesidad de permisos de administrador. Después, \texttt{launch.sh} ejecutó las etapas en orden, guardó un registro de cada paso y escribió las descargas, tablas y figuras únicamente en la carpeta \texttt{results}.
+
+Se fijaron la versión \texttt{v2026-09-01} de los archivos de HPO, la versión 12.5 de STRING y la semilla 123 en los procedimientos aleatorios. Al final de cada ejecución, \texttt{sessionInfo()} registró las versiones de R y de los paquetes cargados. El código está disponible en \texttt{https://github.com/\allowbreak annapahontu/\allowbreak trabajo\_biologia}.

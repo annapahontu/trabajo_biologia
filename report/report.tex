@@ -9,20 +9,22 @@
 %%% Load packages
 \usepackage{amsthm,amsmath}
 \usepackage{graphicx}
+\usepackage{capt-of}
 %\RequirePackage[numbers]{natbib}
 %\RequirePackage{hyperref}
 \usepackage[utf8]{inputenc} %unicode support
 %\usepackage[applemac]{inputenc} %applemac support if unicode package fails
 %\usepackage[latin1]{inputenc} %UNIX support if unicode package fails
 
+% Pequeño espacio entre párrafos
+\setlength{\parskip}{0.5em}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%                                          %%
 %% COMIENZO DEL DOCUMENTO                   %%
 %%                                          %%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Espacio de 0,2 cm debajo de todas las subsecciones
-% Espacio de 0,2 cm debajo de secciones y subsecciones
+% Espacio de 0,2 cm debajo de todas las secciones subsecciones y subsubecciones
 \makeatletter
 
 \renewcommand{\section}{%
@@ -228,6 +230,7 @@
 	\input{tex_files/resultados.tex}
 	\input{tex_files/discusion.tex}
 	\input{tex_files/conclusiones.tex}
+	\input{tex_files/anexo.tex}
 	
 	
 	%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
